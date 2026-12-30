@@ -18,16 +18,12 @@ No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 > [!CAUTION]
 > En ese menú **no toques nada más**. Ahí hay ajustes de fábrica de la pantalla que pueden dejarla mal.
 
-<!-- FOTO PENDIENTE: menú 1147 con la opción señalada -->
-
 ### 2. Instala la app
 
 1. En una computadora o teléfono, descarga **Parche-JK-Selectron.apk** desde [Descargas](../../releases).
 2. Cópiala a la memoria USB y conéctala al televisor.
 3. Ábrela desde el explorador de archivos del televisor.
 4. Si dice que no se permiten apps desconocidas, entra a **Ajustes**, permítelo y vuelve a abrirla.
-
-<!-- FOTO PENDIENTE: el APK en el explorador de archivos -->
 
 ### 3. Dale a «Instalar todo»
 

@@ -11,7 +11,7 @@ Un solo control para todo.
 </div>
 
 > [!WARNING]
-> **Versión beta.** Este parche cambia archivos del sistema del televisor. Guarda lo original y se puede deshacer, pero úsalo bajo tu propio riesgo. No es un producto oficial de Selectron, Wisdom Share, CVTE, Samsung ni Amazon.
+> **Versión beta.** Este parche cambia archivos del sistema del televisor. Guarda lo original y se puede deshacer, pero **la instalación completa solo se ha probado en simulación**, todavía no de principio a fin en un televisor. Úsalo bajo tu propio riesgo. No es un producto oficial de Selectron, Wisdom Share, CVTE, Samsung ni Amazon.
 
 ## Qué hace
 
