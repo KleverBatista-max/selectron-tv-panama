@@ -1,0 +1,10 @@
+<!-- La correspondencia explícita hace que Android conserve los ID que busca
+     OptionService con findViewById. La coincidencia implícita por nombre no basta. -->
+<overlay>
+    <item target="layout/layout_volume_ui" value="@layout/layout_volume_ui" />
+    <item target="layout/layout_mute" value="@layout/layout_mute" />
+    <item target="id/id_layout_mute_view" value="@id/id_layout_mute_view" />
+    <item target="id/volume_image" value="@id/volume_image" />
+    <item target="id/volume_progress" value="@id/volume_progress" />
+    <item target="id/volume_text" value="@id/volume_text" />
+</overlay>

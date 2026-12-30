@@ -1,0 +1,2182 @@
+
+############################### SystemUpgrade start ##############################
+
+# key: 配置是否AB升级
+# value: true:AB升级，false：非AB升级
+# 默认: false
+config_function_ab_system_upgrade=false
+
+# key: 配置"后台更新"提示不可取消的时长
+# value: int，0：可以取消，其他正数：不可取消的时长，单位秒
+# 默认: 0
+config_number_function_upgrade_background_no_cancel_s=0
+
+
+############################### SystemUpgrade end ##############################
+
+
+############################### LiteTvAssistant start ##############################
+
+# 定义：是否隐藏首页的存储信息
+# 范围：true/false
+# 默认：false 不隐藏
+enable_function_hide_storage_detail=false
+
+# 定义：是否打开"自启动管理"功能
+# 范围：true/false
+# 默认：true 打开
+enable_function_show_app_auto_start=true
+
+# key: 是否显示开机启动第三方应用的功能，与App_auto_start功能互斥。
+# 当enable_function_show_app_auto_start=false时，此配置才生效
+# value: true/false
+# 默认: false, 不打开
+enable_function_show_app_start_boot=false
+
+# 功能：权限展示过滤配置
+# 类型：字符串
+# 范围：LOCATION,CAMERA,STORAGE,CONTACTS,PHONE
+# 说明：
+# 1、配置权限后缀，如android.permission-group.PHONE，取PHONE，添加后则包含此字符串的权限不会被展示
+# 2、默认获取为null,展示所有权限
+config_permission_list_filter_group=""
+############################### LiteTvAssistant end ##############################
+
+
+############################### LiteTvSettings start ##############################
+
+# 1/2: One/Two dimension EPG
+epg_type=1
+# 0/1: Hide/Show L/R switch and audio type in Audio Language
+show_audio_lang_detail=1
+# 0/1: disable/enable channel search, use the traditional style
+enable_channel_search=1
+# 0/1: disalbe/enable nosignal move 100px per step
+enable_nosignal_move_quick=0
+# 0/1: disable/enable show channel EDIT
+enable_channel_edit=1
+# 0/1: hide/show scan dialog if needed
+showScanDialogIfNeeded=1
+# 0/1: disable/enable search grid focusable
+enable_search_grid_focus=0
+# 0/1: disable/enable onBackPressed to finish TV Activity
+enable_on_back_pressed=0
+# 0/1: disable/enable onBackPressed to HOME, customer define
+enable_on_back_to_home=0
+# 0/1: disable/enable manual input frequency, customer define
+enable_manual_input_frequency=0
+
+# auto sleep timer options (per sec.)
+options_sleep_timer=0,900,1800,2700,3600,5400,7200,14400
+# no action standby timer options (per sec.)
+options_standby_timer=0,10800,14400,18000
+# osd dismiss timer options (per sec.)
+options_osd_timer=0,5,15,30,40
+# option menu's default dismiss time
+option_menu_default_dismiss_time=15
+#0/1 is support recycler channel Item.0 not support.1 support. default 0
+options_channel_list_recycler=1
+
+#0/1 whether support lock channel widget.0 not support.1 support. default 0
+options_channel_list_lock=0
+
+#white list for unMute when stop TvSettingActivity
+options_white_list_unMute=
+
+# 0: disable sound menu items when picture mode is OPTION_PICTURE_MODE_ENERGY_SAVING
+# 1: enable sound menu items when picture mode is OPTION_PICTURE_MODE_ENERGY_SAVING
+# default value is 1.
+enable_sound_menu_item_in_eyesafe_mode=1
+
+#config for 553; that is,hide item of spdif when there is no such function and no arc device connected
+# 1:hide; 0:no hide; default is 0
+hide_spdif_when_no_spdif_and_no_arc_device_connected=0
+
+#cofig the feature of disabling backLight when dbc is on; 1:true; 0:false; default is 1
+disable_backlight_when_dbc_on=1
+
+# 0/1: disable/enable auto switch source on inputsource auto dismiss
+en_input_source_auto_switch=0
+
+# 0/1: disable/enable dismiss inputsource when click input again
+en_dismiss_input_source=0
+
+# 0/1: do not show number selected when root menu is show. 1:true,0:false
+dont_show_number_when_root_menu_show=0
+
+# 0/1: do not show number selected when root menu is show. 1:true,0:false
+dont_show_number_when_menu_show=0
+
+# 0/1 enable the non gradient background; default is 0
+en_non_gradient_bg=0
+
+# 0/1 enable the non gradient background of menu; default is 0
+en_non_gradient_bg_menu=0
+
+# 0/1 enable the non gradient background of dialog; default is 0
+en_non_gradient_bg_dialog=0
+
+# 0/1 enable display the real time of sleep time; default is 0
+en_real_sleep_time=0
+
+# 0/1 enable spdif pcm and raw when cec on; default is 0
+en_rm_off_for_cec_on=0
+
+# 0/1 enable nr no matter what; default is 0
+en_enable_nr_in_all_situation=0
+
+
+# 0/1 enable color and sharpness in all situation; default is 0
+en_enable_color_sharpness_in_all_situation=0
+
+
+# 0/1 support dolby icon or not, follow ROM config
+en_dolby_icon=0
+
+# 0/1 enable enter hotel mode with a password;
+en_hotel_mode_password=1
+
+# 0/1 hotel mode password;
+hotel_mode_password=0000
+
+# 0/1 use api hotel mode password;
+use_api_hotel_mode_password=0
+
+# 0/1 hotel mode password auto hide input or not; default is 0;
+hotel_mode_hide_input=0
+
+# 0/1 enable show password when before reset in the hotel mode; default is 0;
+hotel_mode_password_reset=0
+
+# 0/1 will search dtv first; default is 0;
+first_search_for_dtv=0
+
+# 0/1 use channel edit feature top
+do_not_use_channel_edit_top=0
+
+# 0/1 use channel edit feature rename
+do_not_use_channel_edit_rename=0
+
+# 0/1 atv and dtv scan division;default is 0;
+atv_dtv_scan_division=1
+
+# 0/1 disable/enable source list recycler
+en_source_list_recycler=0
+
+# 0/1 setpassword item, password invisible or visible ,default is invisible
+en_setpassword_visible=0
+
+#0/1 not use/use third part launcher in system
+use_third_part_launcher=0
+
+# 0/1 disable/enable adjust backLight only in Picture user mode
+en_backlight_only_in_user_mode=0
+
+# 0/1 disable/enable hide hotel password
+en_hide_hotel_password=1
+
+#### football mode begin ####
+##  各个模式下的值
+### 值    | 关 | 开
+### 背光  | 80 | 100
+### 音量  | 30 | 60
+### PMode | OPTION_PICTURE_MODE_STANDARD | OPTION_PICTURE_MODE_VIVID
+
+## 配置
+# football模式：默认开关（0：关，1：开）
+en_football_mode=0
+# football模式：背光值（关，开）
+op_football_mode_backlights=80,100
+# football模式：背光值（关，开）
+op_football_mode_volumes=30,60
+# football模式：背光值（关，开）
+op_football_mode_pmodes=OPTION_PICTURE_MODE_STANDARD,OPTION_PICTURE_MODE_VIVID
+#### football mode end ####
+
+# 0/1 disable/enable restrict the speed of changing channel
+en_restrict_speed=0
+
+# 0/1 disable/enable direct auto scan
+en_direct_auto_scan=0
+
+# 0/1 disable/enable off the cec related item when cec if off; default is 0
+en_off_cec_related_item=1
+
+# option the length of channel name; default is 18;
+option_channel_name_length=18
+
+# 0/1 disable/enable 'gray' the audio only item when no signal;
+en_gray_audio_only_item_when_no_signal=1
+
+# 0/1 disable/enable close mute when into audio only mode
+en_close_mute_when_audio_only=0
+
+# 0/1 disable/enable set spdif to pcm when arc on
+en_set_spdif_pcm_when_arc_on=0
+
+# 0/1 disable/enable dpad up and down to switch channel default is 1
+en_dpad_up_down_switch_channel=1
+
+# 0---》 disable CVBS timing display CVTE design code 3.0
+# 1---》 enable CVBS timing display CVTE design code 3.0
+enable_av_timing_adjust_new_design=0
+
+# 0/1 disable/enable open hotel mode to hide the reset item
+en_hotel_mode_hide_reset=0
+
+# 0: disable remove fragment views when TvSettingActivity onPause.
+# 1: enable remove fragment views when TvSettingActivity onPause.
+# default value is 0
+# defined by zhangfan
+# Tv Menus is Showing, and user pressed power to STR, then pressed power key to start TV, Tv menu is shinning
+enable_onPause_remove_frame_views=0
+
+########### DVB begin ###########
+# 功能：定时开/关机选项
+# 类型：数字列表
+# 接口1：ITVApiSystemOnOffTime.eventSystemOnOffTimeGetOnTime
+# 接口2：ITVApiSystemOnOffTime.eventSystemOnOffTimeGetOffTime
+# 范围：-1：Off；0：Once；1~7：Monday~Sunday
+# 说明：除了Off，Once，其他从Monday到Sunday的组合，可以任意搭配，写法是从小到大，从左往右写，组合长度从1到7天均可
+# 注意：不要重复，逗号间是纯数字
+op_on_off_timer=-1,0,1234567,12345,123456,67,7
+
+# JIRA#MD200012-32需求，允许分开配置 On timer与 Off timer，若单独配置，优先级高于 op_on_off_timer
+op_on_timer=-1,0,1234567,12345,123456,67,7
+
+op_off_timer=-1,0,1234567,12345,123456,67,7
+
+# 功能：频道列表中，频道名上是否显示频道类型
+# 类型：开关
+# 范围：0/1；0：隐藏；1：显示
+en_channel_type=0
+
+# 功能：频道列表过滤器
+# 类型：字符串列表
+# 范围：SEARCH,ALL,FAV,ATV,DTV,RADIO,DATA,BROADCAST,ENCRYPT
+# 说明：
+# 1、合并通道TV下，ATV和DTV可以显示；
+# 2、非合并通道ATV下，DTV,RADIO,DATA,BROADCAST,ENCRYPT隐藏
+# 3、非合并通道DTV下，ATV隐藏
+# 4、RADIO + DATA == BROADCAST（默认配置 BROADCAST 即可）
+options_channel_list_filter_group=SEARCH,ALL,FAV,DTV,RADIO,DATA,ENCRYPT,HD,FREE
+
+# 功能：PVR 刻录文件类型，按方案分，不同方案有不同的文件命名规则
+# 类型：字符串
+# 范围：对应枚举 EnumPvrRecordType
+# HISILICON：海思方案
+# MTK：MTK方案
+# AMLOGIC：AML方案
+def_pvr_record_type=CVTE
+########### DVB end ###########
+
+########### StoreMode begin ###########
+# 功能：电子标签下，任意按键可以暂时隐藏电子标签
+# 类型：开关
+# 范围：0/1；0：支持；1：不支持（仅响应BACK键退出StoreMode）
+# 默认值：0
+en_keypress_for_store_mode=0
+
+# 0/1 enable action when store mode pic is show; default is 0
+en_action_when_store_mode_pic_show=0
+
+# 功能：电子标签退出时自动退出StoreMode
+# 类型：开关
+# 范围：0/1；0：保持StoreMode；1：退出StoreMode
+# 默认值：0
+en_keep_store_from_stop=0
+
+# 功能：TV复位时退出StoreMode
+# 类型：开关
+# 范围：0/1；0：保持StoreMode；1：退出StoreMode
+# 默认值：0
+en_reset_to_home_mode=0
+
+# 功能：电子标签显示区域
+# 类型：Rect（x,y,w,h），单位px
+# 范围：x=[0,1920), y=[0,1080), w=[1,1920], h=[1,1080]
+# 默认值：0,0,350,1080
+# 说明：x-左上角x坐标，y-左上角y坐标，w-显示宽度，h-显示高度
+# 备注：源图片按Rect要求进行拉伸显示
+store_picture_rect=0,0,1920,1080
+
+# 0/1 use store scroll mode default is 0;
+store_scroll=0
+
+# store pictures sequence;like,a.png,b.png..
+store_pic_sequence=a.png,b.png,c.png,d.png,e.png,f.png,g.png,h.png,i.png
+
+# 0/1 enable scroll_down;default is scroll up;
+store_scroll_down=0
+
+# 0/1 if the store have a header;default is 0--no;
+store_have_header=1
+
+# 0/1 store picture header width;header,that is will sticky.
+store_header_width=502
+
+# 0/1 store picture header height;header,that is will sticky.
+store_header_height=142
+
+# 0/1 store picture width;
+store_item_width=302
+
+# 0/1 store picture height;
+store_item_height=140
+
+# 0/1 store picture scroll gap; each item's scroll gap;millSeconds;
+store_item_scroll_gap=5000
+
+# 0/1 store picture scroll speed,that is,time of scroll a item;millSeconds;
+store_item_scroll_speed=2000
+
+# 0/1 store picture padding,first item's distance from top of screen;
+store_item_1st_pic_padding=14
+########### StoreMode end ###########
+
+# 功能：打开NTSC固定频道搜台（自动隐藏ATV手动搜台入口）
+# 类型：开关
+# 范围：0/1；0：关闭NTSC ATV；1：打开NTSC ATV
+# 默认值：0
+# 备注：优先级高于 enable_channel_search，打开NTSC，自动忽略 enable_channel_search=1
+en_ntsc_atv=1
+
+# 0/1 enable prompt icon of timeShift hide after 30s,default value is '1'
+en_time_shift_prompt_icon_hide=1
+
+# define timeShift not support serviceType,define is CHANNEL_TYPE_DATA
+time_shift_not_support_type=CHANNEL_TYPE_DATA
+
+# 0/1 enable prompt icon of pvr record hide after 30s,default value is '1'
+en_pvr_record_prompt_icon_hide=1
+
+# 0/1 enable support pvr record and play
+en_pvr_record_and_play=0
+
+# set max ChannelSearchManager results num,default value is 10
+max_search_result=10
+
+# define CableScanModeModel default value,default value is DVBC_SCAN_TYPE_FAST
+def_dvbc_scan_type=DVBC_SCAN_TYPE_FAST
+
+en_new_style_progress_bar=0
+
+# set the length of input for pin code manager
+pin_code_input_length=4
+
+# define delay time to check signal when menu fragment is change
+check_signal_delay_time=1000
+
+# 0/1 enable/disable KEYCODE_MEDIA_PLAY_PAUSE key support timeShift,define value is 1
+en_play_pause_support_time_shift=1
+
+# 0/1 enable/disable stop play pvr when dialog is show
+en_show_dialog_not_stop_pvr_play=0
+
+# 0/1 disable/enable delete op
+en_delete_op=0
+# 0/1 否/是 使用Android原生输入法
+# 影响范围：所有密码输入对话框
+en_use_android_input_method=0
+
+# define the system upgrade file,such as allupgrade_V3510N0N_8G_1G_50.bin
+# default value is empty
+system_upgrade_file=
+
+# input source automatic switching time
+en_input_source_auto_change_delay=5
+
+# 定义：在显示"Rating blocked" 提示时候，对应按键需要弹出密码框(TCL需求)
+# 类型：keyCode，如 165。用"," 分割
+# 默认：165（即KEYCODE_INFO）
+clear_rating_blocked_keys=165
+
+# 定义：是否将"Channel lock"和"Press 'Info' to Enter password" 一块显示(TCL需求)
+# 类型：0/1 （不一起/一起）
+# 默认：0（分开显示）
+rating_blocked_show_together=0
+
+# 定义：channel list 是否在执行move top功能后，刷新数据
+# 类型：0/1 关闭/开启
+# 默认：0
+en_refresh_channel_move_top=1
+
+# 定义：timeShift 去掉U盘剩余可刻录的时间
+# 类型：0/1 不去掉/去掉
+# 默认：0 不去掉
+en_timeshift_remove_remind_time=0
+
+# 定义：从搜台提示弹窗进入ChannelScanFragment时，显示国家选择菜单条目
+# 类型：0/1 关闭/开启
+# 默认：0
+en_country_from_search_dialog=0
+
+# 定义：是否可以编辑通道名称
+# 类型：0/1
+# 默认：0
+en_edit_input_source_name=0
+
+# 定义：是否将Atv，DTv与radio，data频道的LCN分割;个别国家需要将 atv,dtv 频道放在1到999，radio data在1000及以后
+# 类型：0/1 （不区分/区分）
+# 默认：0
+en_split_tv_radio_lcn=0
+
+# 定义：atv是否支持lock
+# 范围：0/1 不支持/支持
+# 默认 1 支持
+en_atv_channel_lock=1
+
+# 定义：是否支持dtv reminder 功能
+# 范围：0/1  不支持/支持
+# 默认：1 支持
+en_reminder_function=1
+
+# 定义：epg是否隐藏字幕
+# 范围：0/1 不隐藏/隐藏
+# 默认：0 不隐藏
+en_epg_hide_subtitle=0
+
+# 定义：是否支持pvr刻录相关功能（Record，TimeShift），有客户需要将刻录相关入口全部禁掉
+# 范围：0/1 不支持/支持
+# 默认：1 支持
+en_pvr_timeshift_function=1
+
+# 定义：pvr功能disable时，如果进行pvr操作，是否要提示Not Support
+# 范围：0/1 不提示/提示
+# 默认：0 不提示
+en_pvr_timeshift_not_support_tip_when_pvr_disable=1
+
+# 定义：根据配置项，1.从USB导入数据后，发送 Power 按键进入待机;2.从USB导入数据后，使用 PMS 的关机接口进入关机流程；
+# 范围：0/1
+# 默认：0 Power待机
+enable_hotel_restore_usb_shutdown=0
+
+# 定义：导入频道耗时,和enable_hotel_restore_usb_shutdown配套使用，设置延迟关机的时间
+# 范围：int类型，毫秒
+# 默认：5000
+hotel_restore_usb_shutdown_delay=5000
+
+# 定义：根据配置项，1 导入 Logo 后，使用 PMS 的关机接口进入关机流程；0 不关机
+# 范围：0/1
+# 默认：0 不待机
+enable_hotel_import_logo_shutdown=0
+
+# 定义：根据配置项，1 导入 Logo 后，使用 PMS 的重启接口进入重启流程；0 不重启
+# 范围：0/1
+# 默认：0 不重启
+enable_hotel_import_logo_reboot=0
+
+# 定义：导入频道耗时,和 enable_hotel_import_logo_shutdown 或 enable_hotel_import_logo_reboot 配套使用，
+# 设置延迟关机的时间
+# 范围：int类型，毫秒
+# 默认：5000
+hotel_import_logo_shutdown_or_reboot_delay=5000
+
+# 定义：是否启用频道信息的videoStandard显示PAL、NTSC等
+# 范围：0/1
+# 默认：0 按CVTE设计规范显示为576I、480I等
+enable_video_standard_pal_ntsc=0
+
+# 定义：是否不显示input source列表中的hdmi设备名
+# 范围：0/1
+# 默认：0 显示
+disable_input_source_hdmi_device_name=0
+
+# 定义：是否支持在OP模式下支持获取普通频道列表，9632 OP模式下不能获取普通频道列表（api用的是一个接口）
+# 范围：0/1
+# 默认：0 不支持OP模式下获取普通频道列表（在OP模式下，获取卫星列表的时候会有问题）
+enable_get_common_channel_in_op=0
+
+# 定义：在播放pvr时拔出CI卡，是否继续播放
+# 范围：0/1
+# 默认：0 不继续，即拔出CI卡就关闭PVR播放
+enable_play_pvr_without_ci_card=0
+
+# 定义：进入TvSetting后，延迟设置的时间后才去检测是否有频道，显示搜台弹窗
+# 范围：正整数，单位毫秒。比如2000，就是延迟2秒
+# 默认：1500毫秒
+show_channel_scan_delay=2500
+
+# 定义：在数字键搜台能搜到普通频道时，是否可以选择隐藏频道。开启后，搜索到频道，焦点不自动跳到频道上，而是留在
+# 输入框，此时按确定就把输入框当前数字认为是隐藏频道的LCN，交给TvApi切换频道
+# 范围：0/1
+# 默认：0 搜索到频道时，不能选择隐藏频道
+enable_search_channel_select_hide=0
+
+# 定义：在tif方案中，切换频道是否使用tif
+# 范围：0/1
+# 默认：1 切换频道时，使用tif
+enable_tune_channel_with_tif=1
+
+# 定义：在没有频道的时候，用 GridChannel 菜单代替搜台提示
+# 范围：0/1
+# 默认：0 采用对话框的方式提示搜台
+scan_tips_show_channel_menu=0
+
+# 定义：inputSource fragment 的自动消失时间是否瘦osd time 影响
+# 范围：0/1
+# 默认 0 不受影响
+input_source_dismiss_by_osd_time=0
+
+
+# 定义：9632使用三星协议，无法使用长按，部分界面需要用menu替换长按
+# 范围：0/1
+# 默认：0 正常使用长按
+enable_replace_long_press_with_menu=0
+
+# 定义：是否显示 SwitchSortLcn 条目
+# 范围：0/1
+# 默认：1 显示
+enable_switch_sort_lcn=1
+
+# 定义：客户定制，频道列表中使用4个FAV分类
+# 范围：0/1
+# 默认：0 使用单个FAV分类
+enable_four_fav_channel_filter=0
+
+# 定义：是否设置 GMT+0。 即上层不对时间做时区偏移，由api处理
+# 范围：0/1
+# 默认：0 上层做时区处理
+en_use_gmt_0=0
+
+# 定义：是否支持在商场模式下进行刻录功能，9632 不支持该功能，详情见jira PT190024-2090
+# 范围：0/1
+# 默认：0 不支持
+en_pvr_timeshift_in_store_mode=0
+
+# 定义：在NTSC模式下，是否显示当前Nicam 信息
+# 范围：0/1
+# 默认：0 按照NTSC 规范要求（见《MTS设计规范V2.0》），显示丽音总合，
+en_show_nicam_in_ntsc=0
+
+# 定义：在NTSC 模式下，也支持DTv的频道编辑功能，例如：删除，移动等
+# 范围：0/1
+# 默认：0 在NTSC模式下，不支持DTV的频道编辑功能
+en_edit_channel_in_ntsc=0
+
+# 定义：限制SearchChannelFragment中编辑框最大位数
+# 范围：[0,正无穷]，0表示不限制，大于0的整数则为限制位数
+# 默认：0 不限制
+limit_search_channel_max_length=0
+
+# 定义：频道列表是否支持通过 频道加减按键 实现循环滚动
+# 范围：0/1
+# 默认：0 不支持循环
+en_channel_list_recycle=0
+
+# 定义：是否当所有同类型的信号被lock，才禁用CEC功能
+# 范围：0/1
+# 默认：0 一个被lock就禁用
+# 注释：KB文档 pageId=88722440，HotelMode 设计规范更新
+enable_hotel_cec_when_all_source_lock=0
+
+# 定义：当hdmi3被lock时，需要禁用arc
+# 范围：0/1
+# 默认：0 不禁用
+enable_hotel_arc_when_hdmi3_lock=0
+
+# 定义：自动搜台页面布局是否居中
+# 范围：0/1
+# 默认：整体不居中，gravity为center|bottom
+en_auto_scan_layout_center=0
+
+# 定义：预约刻录红点倒计时等待时间，最少为1s+hbbtv销毁时长
+# 范围：>=1，单位s
+# 默认：2，供hbbtv销毁，没有hbbtv的时候不用管这个参数
+pvr_record_tip_wait_time=2
+
+# 定义：是否需要在Subtitle 处于off 时候，把 Subtitle Language 1st/2nd，Hearing Impaired菜单 隐藏
+# 范围：0/1 不隐藏/隐藏
+# 默认：0 不隐藏
+hide_language_hearing_when_subtitle_off=0
+
+# 定义：非normal,locked信号下，延时显示当前信号状态
+# 范围：>=1，单位毫秒
+# 默认：2000
+show_signal_fragment_delay_time=2500
+
+# 定义：是否在 ChannelFilter 中启用 move 和 top 功能
+# 范围：0/1 不启用/启用
+# 默认：1 启用
+en_channel_list_move_top_function=1
+
+# 0: disable TIF Functions
+# 1: enable TIF Functions
+# default value is 0
+# defined by zhangfan, TIF Function properties
+enable_tif_tv=0
+
+# 定义：在获取到audioLanguage 是DRA的时候，是否需要获取DRA的版本信息
+# 范围：0/1 不获取/获取
+# 默认：0 不获取
+en_dra_audio_type=0
+
+# 定义：在执行menu reset之后，是否需要把UI清除掉
+# 范围：0/1 不清除/清除
+# 默认：0 不清除
+en_clear_ui_after_menu_reset=0
+
+# 定义：是否在非 ISDB 制式下，支持通过KEYCODE_MINUS 按键唤起 数字搜台页面
+# 范围：0/1 不支持/支持
+# 默认：0 不支持
+en_search_channel_by_keycode_minus=0
+
+# 定义：是否需要去掉cable 制式下的ServiceProvider（运营商）条目
+# 范围：0/1 不去掉/去掉
+# 默认：0 不去掉
+en_rm_cable_service_provider_item=0
+
+# 定义：在切HDMI mode到非video时候，是否需要设置DLC，NR为off。TCL有恢复DLC，NR的需求，需要把设置off 这个动作放在API处理
+# 范围：0/1 不设置DLC，NR为off/设置DLC，NR为off
+# 默认：1  设置，为了兼容358 和9632 ，9255等公版
+en_close_dlc_nr_with_hdmi_mode=1
+
+# 定义：控制自定义的键盘InputMethodView中，"."和"-"按键是否可以获取焦点
+# 范围：0/1 否/是 让切频道里面的软件盘 "." "-" 按键 获取到焦点
+# 默认：1 兼容原有情况
+en_inputmethod_dot_line_focus=1
+
+# 开关：DTV 下是否展示 NR(图像降噪) 条目
+# 0：DTV 下不展示NR(图像降噪) 条目，适用环境：DTV 信号下，不支持 MPEG NR 功能的方案配置
+# 1：DTV 下展示NR(图像降噪) 条目，适用环境：DTV 下支持 MPEG NR 功能的方案配置
+# 设计规范地址：https://kb.cvte.com/pages/viewpage.action?pageId=176911128，和大师(@陈洪祥)了解，目前设计规范对 NR 无严格要求。
+# 默认值是0，公版默认逻辑
+enable_function_showing_dtvnr=1
+
+# key: 在按audio键的时候，是否需要同时显示audio language，audio description条目
+# value: true/false
+enable_audio_key_show_al_ad=false
+
+# key: 定义 Home Channel 的卫星名称
+# value: 定义 Home Channel 的卫星名称的值，缺省值为 none，当配置值为 CVT_NULL 时，代表 DVBS 搜台与 Home Channel 功能无关
+# Home Channel 功能地址：https://kb.cvte.com/pages/viewpage.action?pageId=184965841
+# 应用软件配置文件规范地址：https://kb.cvte.com/pages/viewpage.action?pageId=182676858
+config_string_function_home_channel_satellite_name=CVT_NULL
+
+# key：定义 epg 的 dismiss timer 是否使用 osd timer
+# value: true/false；使用/不使用
+# 默认：false 不使用
+enable_function_epg_use_osd_timer=false
+
+# key：朝野 土耳其 9632/35x 频道列表菜单增加OK图标提示，0/1 打不打开提示条目
+# value：true/false
+# 注释：条目的title在不翻译的词条，且只有土耳其语
+enable_function_channel_list_show_search_prompt=false
+
+# key: 在 PvrRecordFragment 下，是否只响应back键作为退出，其他按键不做响应，如果打开了，需要去掉 hotkey.xml 的复用
+# value: true/false
+# 默认：false 响应其他按键，提示退出
+enable_function_only_back_stop_record=false
+
+# key 搜索频道列表显示制式icon还是节目类型icon
+# value true/false
+# 默认 false不显示节目类型图标
+enable_function_channel_icon_display_type=false
+
+# key 客户定制要求351 DTV通道 air 选中auto scan就直接搜台
+# value true/false
+# 默认 false不直接跳转搜台界面
+enable_function_auto_scan_on_dvbt=false
+
+# key：是否在 数字键搜索频道 NumberFragment 中的输入频道号字符中使用 "." 替换 "-"
+# value：true/false
+# 默认: false
+enable_function_channel_number_use_dot_replace_hyphen=false
+
+# key：搜台是否在 Cable 的时候强制使用 atv
+# value：true/false
+# 默认: false
+enable_function_force_atv_on_cable=false
+
+# key: 限制输入频道名的byte长度
+# value：byte长度
+# 默认：0 （不生效）
+config_number_function_channel_name_byte_length=0
+
+# key: 在rootView下，按back键提示返回到launch
+# value: true/false
+# 默认：false, 在rootView下，按back键无效
+enable_function_on_back_to_home_with_dialog=false
+
+# key: 配置TV通道下的默认搜台类型组合
+# value：ATV_DTV/ATV/DTV
+# 默认：ATV_DTV
+config_string_function_default_search_type=ATV_DTV
+
+# key: 在epg下，按info展示详细的节目描述
+# value：true/false
+# 默认：false
+enable_function_epg_show_description_by_info_keycode=false
+
+# key:  配置是否在PvrRecordFragment、PvrTimeShiftFragment 下，通过menu键切换菜单面板和图标
+# value：true/false
+# 默认：false
+enable_function_switch_panel_in_record_and_timeshift=false
+
+# key: isdb 制式的ATV 是否显示audio Standard（音频制式）
+# value：true/false
+# 默认：false 不显示
+enable_function_isdb_atv_show_audiostandard=false
+
+# key: isdb 制式的ATV LCN是否去掉小数位
+# value： true/false
+# 默认：false, 不去掉小数位
+enable_function_isdb_atv_lcn_remove_decimal=false
+
+# key: dvbs 菜单中是否显示运营商
+# value： true/false
+# 默认：false, 不显示
+enable_function_dvbs_operator=false
+
+# key: 配置刻录文件输出的文件夹命名
+# value：pvr/rec
+# 默认：pvr
+config_string_function_pvr_directory_name=pvr
+
+# key: 图像模式 user模式外的其它模式色温条目禁用
+# value：true/false
+# 默认：false, 不禁用
+enable_function_color_temp_only_user_mode=false
+
+# key: 是否打开应用能耗确认功能（具体要求，参考JIRA#SMARTPLF-5678）
+# value：true/false
+# 默认：false, 不打开
+enable_function_energy_confirm=true
+
+# key: 预约刻录的时间间隔
+# value：间隔时长(单位分钟)
+# 默认：3(分钟)
+config_number_function_schedule_task_interval=3
+
+# key: 智能节目搜索推荐系统
+# value: false: 关闭,  true: 打开
+# 默认: false, 不打开
+enable_function_smart_channel_searcher=false
+
+# key: 智能节目搜索推荐系统模糊匹配模式
+# value:  false: 关闭,  true: 打开
+# 默认: false, 不打开
+enable_function_fuzzy_matching_channel_searcher=false
+
+# key: 应用能耗确认功能打开的情况下，是否每次切换到高功耗都要显示确认弹窗（enable_function_energy_confirm）
+# value：true/false
+# 默认：false, 不打开
+enable_function_energy_confirm_always=true
+
+# key: 移除LCN频道号前面的0
+# value： false/true
+# 默认：false, 不打开
+enable_function_remove_zero_before_lcn=false
+
+# key: tkgs的locator的最大数量限制
+# value：正整数
+# 默认：5
+config_number_function_tkgs_locator_count=5
+
+# key: 按input键，直接切换到下一个input source，不显示列表界面，且跳过HDMI1
+# value：true/false
+# 默认：false，不打开
+enable_function_input_source_direct_switch_exclude_hdmi1=false
+
+# key: TVS-159937:客户特殊需求Menu菜单Importing Channel从软件系统内部读取频道表，不从U盘读取
+# value：true/false
+# 默认：false，不打开
+enable_function_import_channel_from_system=false
+
+# key: 在epg下，按蓝色键，跳转Schedule List
+# value：true/false
+# 默认：false
+enable_function_epg_to_schedule_list=false
+
+# key: 在手动搜台和数字搜台页面无操作隐藏的间隔时间
+# value：代表手动搜台和数字搜台页面无操作，在多少秒后自动隐藏，单位秒
+# 默认：0(关闭自定义逻辑，走Osd Timer的逻辑)
+config_number_function_scan_menu_dismiss_time=0
+
+# key: TVS-163514:客户需求，在dtv下，隐藏hdr选项
+# value: true/false
+# 默认: false，不隐藏
+enable_function_hide_hdr_under_dtv=false
+
+# key:SMARTPLF-6001:dtv channel下audio language菜单的音轨上显示的左右声道切换圆点入口
+# value: true/false
+# 默认: true,显示
+enable_function_show_dtv_audio_dot=true
+
+# key: TVS-164176:新科客户LCN冲突UI客制化,要求交换按钮顺序,并默认OK为automatically
+# value: true/false
+# 默认: false,不打开
+enable_function_special_lcn_conflict_ui=false
+
+# key: PT200027-516:预约刻录时间到后手动变更为dtv/atv source
+# value: true/false
+# 默认: false,不手动改变source
+enable_function_set_atv_dtv_source=false
+
+# key: TVS-165159: 印度BEE能效提示，Home模式切Store模式时需要提示用户
+# value: true/false
+# 默认: false, 不打开
+enable_function_india_energy_tips=false
+
+# key: PT200027-620:非dtv通道，点击dtv_radio按键也可以切换到dtv通道
+# value: true/false
+# 默认: false,默认点击atv或其他通道不能切换到dtv通道
+enable_function_tv_radio_switch_dtv_source=false
+
+# key: SC200018-59: 是否启用Sound Out模式，规范：https://kb.cvte.com/pages/viewpage.action?pageId=88731665
+# value: true/false
+# 默认: false, 不打开
+enable_function_sound_out_mode=true
+
+# key: TVS-167107: 如果是barker模式，在EPG切频道后，直接退出EPG，不切回原来的频道。
+# value: true/false
+# 默认: false, 不打开
+enable_function_quit_epg_on_barker=false
+
+# key: SMARTPLF-6301:是否显示HDR类型信息
+# value: true/false
+# 默认: false, 不显示
+enable_function_hdr_mode_detail=true
+
+# key: TVSWO2002-470:是否format之前执行unmount
+# value: true/false
+# 默认: false, 不执行
+enable_function_unmount_before_format=true
+
+# key: PE210004-189:DVBS制式下点击Start Auto Tuning All LNBs是否直接弹出导入频点的提示。
+# value: true/false
+# 默认: false, 不直接提示是否导入频点。
+enable_function_direct_tips_dvbs_channel_preset=false
+
+################   begin by zzm  ################
+#以下的配置依赖于下面两个配置，共同使用
+# 1.enable_function_energy_confirm是所有能源弹窗的总开关
+# 2.enable_function_energy_confirm_always是所有能源弹窗是否每次都显示
+# 3.enable_function_picture_mode_detail_energy_confirm,
+# 为true时，brightness，contrast，backlight才有能源提醒
+# 4.xxx_default = value 代表是从 value --> value+1 出现弹窗
+
+# key: TVS-171531:对比度默认值
+# value: 0-100
+# 默认: -1,不存在
+config_number_function_contrast_default=-1
+
+# key: TVS-171531:亮度默认值
+# value: 0-100
+# 默认: -1，不存在
+config_number_function_brightness_default=-1
+
+# key: TVS-171531:背光度默认值
+# value: 0-100
+# 默认: -1，不存在
+config_number_function_backlight_default=-1
+
+# key: TVS-171531:是否开启brightness，contrast，backlight能源提醒
+# value: true/false
+# 默认: false, 不显示
+enable_function_picture_mode_detail_energy_confirm=false
+################  end by zzm  ################
+
+# key: PE210004-203:是否ChannelInfo显示卫星信息
+# value: true/false
+# 默认: false, 不显示
+enable_function_channel_info_show_satellite_info=false
+
+# key: 在显示搜台提示中，点击确定后，是否需要跳转到搜台设置页面
+# value：true/false
+# 默认：false，按照原有逻辑跳到自动搜台（DVB除外）
+enable_function_search_dialog_show_channelscan_fragment=false
+
+# key: 9256酒店模式下，USB数据导入成功后是否使用TvApi接口进行待机
+# value：true/false
+# 默认：false，不使用Api接口待机
+enable_function_hotel_system_standby_by_tvapi=false
+
+# key: 是否支持CI加密节目的刻录
+# value：true/false (支持/不支持)
+# 默认：true(支持)
+enable_function_record_ci_channel=true
+
+# key: TvInfo是否支持按上下键滚动Tv info里面的节目信息
+# value: true/false (支持/不支持)
+# 默认：false (不支持)
+enable_function_up_down_move_tv_info=false
+
+# key: 9632图像模式设置为节能模式时隐藏ECO条目
+# value: true/false (支持/不支持)
+# 默认：false (不支持)
+enable_function_energy_saving_mode_hide_eco=false
+
+# key: 在显示预约刻录弹窗前 remove task
+# value: true/false
+# 默认：true，默认在上层删除，950D4 tvApi 实现删除动作
+enable_function_remove_once_schedule_task=true
+
+# key: TV通道下，是否支持ATV,DTV同时搜台
+# value：true/false (ATV，DTV同时搜台/ATV，DTV分段搜台)
+# 默认：false，TV通道下ATV，DTV分段搜台
+enable_function_atv_dtv_mix_scan=false
+
+# key: DVBS制式，频道列表下，是否只在Default排序模式下支持move，top功能
+# value: true/false （全部模式都支持/只在Default模式下支持）
+# 默认：false （全部模式下都支持move、top）
+enable_function_dvbs_only_support_move_top_in_default_sort=true
+
+# key: 预约刻录切台跳转之前是否主动销毁hbbtv
+# value: true/false (销毁/不销毁)
+# 默认: false，不退出hbbtv。
+# 注：351hbbtv切完台之后notify会退出，因此切台之前不需要主动销毁。
+# MTK方案切台notify不会退出，而是MTK底层自行销毁，但是底层有时候会冲突导致刻录失败，因此使用配置决定LiveTV是否要主动销毁HBBTV
+enable_function_pvr_reset_hbbtv=false
+
+# key: 在无信号下，延时多久显示无信号背景图
+# value: 正整数
+# 默认：2000
+config_number_function_check_background_delay=2000
+
+# key: 启动动画时间，如果设置时间则有启动动画，推荐值为500
+# value: 正整数
+# 默认: 500
+config_number_function_start_animation_time=500
+
+# key: 是否强制显示 SpinnerDigitalCc 条目，需要在menu tree中配置 <Menu id="SpinnerDigitalCc" show_attri="1" />
+# value: true/false 显示/不显示
+# 默认：false
+enable_function_keep_show_digital_cc_item=false
+
+# key: 配置媒体测试文件的根路径
+# value: 文件路径
+# 默认：CVT_NULL
+config_string_function_media_test_directory=CVT_NULL
+
+# key: PVR 剩余刻录时长的显示格式，以空间/时间来显示
+# value: space/timer
+# 默认：新UI默认显示剩余空间，计算比较准确
+config_string_function_pvr_remain_timer_format=space
+
+# key: 当打开hotel的时候，是否取消cec的disable，设置Tv Auto Power On选项的disable
+# value：true/false
+# 默认：false
+enable_function_hotel_enable_cec_disable_auto_wakeup=false
+
+# key: 是否启动低内存优化
+# value：true/false
+# 默认：false
+enable_function_low_memory_config=false
+
+# key: 非用户选项下，是否能进入用户设置
+# value：true/false
+# 默认：false
+enable_function_enter_user_setting=false
+
+# key: 菜单显示条目的数量限制
+# value: 整数
+# 默认: -1 不限制
+config_number_function_show_menu_item_size=-1
+
+# key: 是否调整帧率
+# value: true/false
+# 默认: false
+enable_function_adjust_frame_rate=false
+
+# 定义：是否将时间的数字转为波斯数字
+# 范围: true/false
+# 默认: false
+enable_function_time_use_persian_number=false
+
+# 定义：是否在输入源添加主页HOME，回到Launcher
+# 范围: true/false
+# 默认: false
+enable_function_add_input_source_home=false
+
+#定义：针对onTvShowing的黑名单，在暂停TvSettingActivity又恢复时
+#范围：字符串包名
+#默认：CVT_NULL
+config_list_function_black_pkg_tv_showing=CVT_NULL
+#定义：针对onTvShowing的黑名单，防止打开半屏的应用导致TvSettingActivity暂停，然后回TV会闪黑屏
+#范围：字符串包名，用"," 分割
+#默认：CVT_NULL
+config_list_function_black_pre_pkg_tv_showing=CVT_NULL
+
+# 定义：是否在PVR TimeShift未播放时拦截KEYCODE_MEDIA_AUDIO_TRACK和KEYCODE_CAPTIONS按键
+# 范围: true/false
+# 默认: false
+enable_function_time_shift_intercept_key=false
+
+# key: 配置频道列表是否展示土耳其分类的功能
+# value: true/false (支持/不支持)
+# 默认：false (不支持)
+enable_function_show_tkgs_categories=false
+
+# 定义：SatCR Setup页面Add a Frequency频率范围
+# 范围: 列表，两个正整数
+# 默认值：最小值为0,最大值为65535
+config_list_function_sat_cr_frequency_range=0,65535
+
+# key: 是否在DVBC自动搜台时，Modulation、NetworkID、Frequency、Symbol Rate设置为Auto
+# value: true/false
+# 默认：false
+enable_function_dvbc_auto_scan_default_auto=false
+
+# key: 配置数字键切台的时候，lcn能输入多少位数
+# value：正整数
+# 默认：-1，即按默认值限制位数
+config_number_function_lcn_max_search_length=-1
+
+# key: 信号信息页面的DVBS信号质量和强度信息来自 eventTvFrontEndGetSignalQuality
+# value：true/false（eventTvFrontEndGetSignalQuality / eventDvbsGetCurrentSatelliteSignalInfo）
+# 默认：false
+enable_function_signal_info_page_from_front_end=false
+# key: 无信号固定位置,以百分比为单位（0到100）
+# value: x方向百分比,y方向百分比
+# 默认: -1,-1 (即不固定)
+config_list_function_no_signal_location=-1,-1
+
+# key: 在蓝屏下，是否显示无信号背景图
+# value: true/false
+# 默认：true。在蓝屏下，显示背景图
+enable_function_show_bg_image_in_blue_screen=true
+# key: 是否单独打开ECO能耗确认功能（具体要求，参考JIRA#TVS-280388）
+# value：true/false
+# 默认：false, 不打开
+enable_function_eco_energy_confirm=false
+# key: 国家列表是否按照英文的首字母排序
+# value：true/false
+# 默认：false, 按照api给的顺序显示
+enable_function_sort_country_in_en=false
+
+# key: 酒店模式下置灰某些条目
+# value: 条目类名，以,分割，如 EntryChannelEpg,EntryChannelList,EntryCiCard,EntryScan
+# 默认：CVT_NULL，不配置酒店模式下置灰某些条目
+config_list_function_allow_disable_item=CVT_NULL
+
+# key: 酒店模式下允许隐藏某些条目
+# value: 条目类名，以,分割，如 GridCommon
+# 默认：CVT_NULL，不配置酒店模式下隐藏某些条目
+config_list_function_allow_hide_item=CVT_NULL
+
+# key: 是否动态更新TAB条目
+# value：true/false
+# 默认：false, 不动态更新TAB条目
+enable_function_dynamic_update_tab=false
+
+# 定义：隐藏LCN的国家
+# 范围: 列表，国家简称如CO（哥伦比亚）
+# 默认值：CVT_NULL
+config_list_function_hide_lcn_country=CVT_NULL
+
+# key: 在channel list过滤器下切节目，是否需要保存对应的过滤器，在重新打开的时候，直接跳转到指定过滤器
+# value: true/false 保存/不保存
+# 默认：false 不保存记录
+enable_function_save_last_channel_filter_set_channel=false
+
+# key: menu reset 时是否显示密码输入框
+# value：true/false
+# 默认：false。不显示
+enable_function_menu_reset_show_system_password=false
+
+# key: 是否支持CI静默切台。正常情况下切service是需要显示info信息的, 在静默状态下不能显示info
+# value：true/false
+# 默认：false。不支持
+enable_function_ci_info_is_host_quiet_tune=false
+
+# key: 设置音频输出模式为数字音频或HDMI ARC时是否提示"请确认ARC设备是否已连接"
+# value：true/false
+# 默认：false。不显示
+enable_function_show_device_connect_tip=false
+
+# key: 焦点在频道搜索控件时，是否自动弹出软件盘
+# value：true/false 是/否
+# 默认：false 不弹出
+enable_function_show_soft_input_focus_channel_search=false
+
+# key: 是否在任意场景下显示图像设置和声音设置的快捷菜单
+# value：true/false  任意场景/多媒体应用下显示图像设置和声音设置的快捷菜单
+# 默认：false。只在多媒体应用下显示图像设置和声音设置的快捷菜单
+enable_function_show_media_quick_menu_on_any_page=false
+
+# key: 是否显示dolby vision的图标
+# value: true/false
+# 默认：不显示图标，直接显示Dolby vision 字符
+enable_function_show_dolby_vision_icon=false
+# key: 是否支持显示CAM Type preference 选项
+# value: true/false
+# 默认：false
+enable_function_cam_type_preference=false
+
+# key: 在channel list 下重复切节目，是否需要退出列表
+# value：true/false
+# 默认：false，重复切节目后，不退出列表
+enable_function_exit_channel_list_when_tune_same_channel=false
+
+# 定义：密码输入错误时是否提示"密码错误"
+# 范围：true/false
+# 默认：true 默认提示"密码错误"
+enable_show_toast_when_password_error=true
+
+# 定义：是否支持显示LNB POWER菜单显示
+# 范围：true/false
+# 默认：true 默认显示
+enable_show_lnb_power_menu=true
+
+# 定义：在TVsetting页面时是否可以显示快捷菜单
+# 范围：true/false
+# 默认：false 默认不能显示
+enable_show_quick_menu_when_app_on_foreground=false
+
+# key:  进入被锁的节目，是否提示 "Press "info“ to Enter Password"
+# value：true/fakse （显示/不显示）
+# 默认：true 显示
+# 注意：rating_blocked_show_together=0，该配置才会生效
+enable_function_show_press_info_enter_pass=true
+# key: 是否在TV下，将back键复用成channel Recall。由于HBBTV需要拦截back键，故不能在hotkey中做按键复用
+# value：true/false
+# 默认：false
+enable_function_back_replace_to_channel_recall_key=false
+# 定义: default program 条目是否在所有TV通道下都显示
+# 范围：true/false
+# 默认：false 只在非DVBS下显示
+enable_function_default_program_show_in_all_tv_source=false
+
+# 定义：在on，off time和pvr设置时间的地方，支持数字键设置时间
+# 范围：true/false
+# 默认：false 只支持上下键设置时间
+enable_function_number_keycode_set_onoff_time=false
+# 定义：是否显示search type条目
+# 范围：true/false
+# 默认：true 显示
+enable_function_show_search_type_item=true
+# 定义：是否显示Analog manual scan条目
+# 范围：true/false
+# 默认：true 显示
+enable_function_show_analog_manual_scan_item=true
+
+# 定义：配置在酒店模式下导入usb数据后，延迟多久执行待机
+# 范围：毫秒
+# 默认：1000ms
+hotel_restore_usb_power_off_delay=5000
+# 定义：963 sber平台在切换运营商后，卫星列表会变化。故需要重新加载卫星列表
+# 范围：true/false
+# 默认：false，不加载卫星列表
+enable_function_reload_satellite_when_operator_change=false
+
+# 定义：是否在DTV下显示PVR设置，即忽略制式限制
+# 范围：true/false
+# 默认：false，只有在DVB和ISDB才显示
+enable_function_pvr_always_available=false
+#定义：在波斯语或者其他镜像语言下，不对sound balance进行镜像(包括声音以及进度条）
+# 范围：true/false
+# 默认：false，项目需求进行配置
+enable_no_reverse_sound_balance_progress=false
+
+# 定义：是否在搜台页面显示Antenna Type
+# 范围：true/false
+# 默认：true，显示
+enable_function_show_antenna_type=true
+
+# 定义：数字搜台的软件盘是否强制从左到右
+# 范围：true/false
+# 默认：false，不强制
+enable_function_search_channel_number_pad_ltr=false
+
+# 定义：时间起始是否强制从左到右
+# 范围：true/false
+# 默认：false，不强制
+enable_function_time_start_end_ltr=false
+# 定义：在No signal的时候显示，对应通道名
+# 范围：true/false
+# 默认：false,不显示通道名
+enable_function_show_source_in_nosignal=false
+
+# 定义：在切换tv通道的时候，弹出按键提示
+# 范围：true/false
+# 默认：false,不弹出
+enable_function_show_show_tv_notification_tips=false
+
+# 定义：在无信号的时候，退出pvr状态
+# 范围：true/false
+# 默认：false,不退出
+enable_function_exit_pvr_when_not_signal=true
+
+########### StoreMode begin ###########
+# 模式1：多张全屏图片，类似屏保轮播，支持标题 label.png 固定不动，需要配合导入 1080P图片到 $config/store_gallery/*.png
+# 模式2：单张图片 $config/label.png，当模式1未配置，优先检查配置目录下次问题，如果存在则为单张图片固定显示
+# 模式3：多张ICON图片，纵向上/下滚动，支持标题ICON固定不动，内容ICON定时滚动，需要配合导入多张图片到 $config/store_photos/*.png ，可自定义图片名为 00.png, 01.png 来定义图片显示列表顺序
+
+# 功能：电子标签-模式1
+# 类型：开关
+# 范围：0-关，1-开
+# 默认值：0
+# 说明：打开此配置，必选导入 store_gallery/*.png 1080P图片，否则无效
+enable_store_mode_pic_show_with_gallery=0
+
+# key：卖场模式，跳转多媒体播放指定的视频文件
+# value：true/false，默认为false
+# 注释：打开此配置，指定目录下需有 mp4 视频文件，否则播电子标签
+enable_function_store_mode_show_customer_video=false
+
+# key：卖场模式，配置读取指定路径文件夹下的所有视频文件
+# value：由PL配置路径，默认值为空(建议配置 /vendor/menu_config_xml/store_video/)
+# 注释：因为是跳转多媒体播放视频，若配置路径多媒体无法访问就无法播放，需要PL自检确认
+config_string_function_store_mode_show_customer_video=none
+########### StoreMode end ###########
+
+# key：tcl洗衣机设备适配style
+# value：true/false，默认为false
+# 注释：tcl洗衣机项目单独适配风格
+enable_tcl_washing_machine_style=false
+
+# key: 自动搜台时同时显示频道号和频率
+# value：true/false，默认为false
+enable_function_show_frequency_when_autoscan=false
+
+#定义：在波斯语或者其他镜像语言下，不对input图标展示字样进行镜像
+# 范围：true/false
+# 默认：false，项目需求进行配置
+enable_no_reverse_tv_info_view=false
+
+# 定义：遥控器是否同时支持CC on/off 和CC 两个按键
+# 范围：true/false
+# 默认：false
+enable_function_cc_onoff_and_cc_shortcut=false
+
+# key: 自动搜台界面是否详细提示
+# value：true/false
+# 默认：false
+enable_function_auto_scan_tips=false
+############################### LiteTvSettings end ##############################
+
+
+############################### LiteTvProvision start ##############################
+
+# 0: FTI PageView Animation duration: you can modify it here
+#fti_pageview_animation_duration=800
+fti_pageview_animation_duration=0
+# 0: FTI ContainerView Scale duration: you can modify it here
+#fti_containerview_scale_duration=600
+fti_containerview_scale_duration=0
+# whether show logs in release environment
+enable_log_in_release_mode=0
+# option menu's default dismiss time
+
+# sequence of picture mode in the fti page
+fti_picture_mode_options_sequence=eyesafe,vivid,user,standard,dynamic,soft
+
+# 0/1 disable/enable the bluetooth remote control's paired
+enable_bluetooth_control=0
+# do not disable wifi when ethernet connected;config 1 to enable wifi;
+enable_wifi_when_ethernet_connected=0
+# 0/1 disable/enable weather hide config page or not,default is 0;
+enable_omit_config_page=0
+
+# 0/1 disable/enable weather clear the wifiConfig;
+en_wifi_password_error_mode=1
+
+# define fti fade in duration
+fti_fade_in_duration=2000
+
+fti_loading_duration=2000
+
+#0/1 not use/use third part launcher in system
+use_third_part_launcher=0
+
+# 0/1 not show/show skip button in PairedGuide
+en_paired_guide_show_skip_button=0
+
+# define system default password
+system_default_password=4711
+
+
+# this property means enable FTI item or button selector background inner color transparent or not.
+# value 0: disable item background inner color transparent.
+# value 1: enable item background inner color transparent.
+# default value is 0
+# some platform has line divider with FTI's 9 patch selector, for example: AML 972 Android 9.0 platform.
+# when you need to avoid problem like JIRA#TVS-93454, please config this property value as 1.
+enable_item_inner_transparent=0
+
+#0/1 use/not use new fit ui
+en_new_style=0
+
+# this property means enable FTI language page showing or not when there is only a kind of language in Android system.
+# value 0: disable showing language page when there is only one kind of language
+# value 1: enable showing language page when there is only one kind of language
+# default value is 0
+# linked jira: https://jira.cvte.com/browse/TVS-106529
+enable_showing_page_language_ignore_language_count=0
+
+# 定义：是否支持断开Wi-Fi，不直接提示forget
+# 范围：0/1
+# 默认：0 不支持断开Wi-Fi，直接提示forget
+en_disconnect_wifi=0
+
+# 定义: 是否在结束fti之后唤起alexa
+# 范围: true/false
+# 默认: false不唤起
+enable_function_start_alexa=false
+
+# 定义：在输入Wi-Fi密码的时候，强制设置输入法的语言类型,
+# 范围：格式为 输入法;subTypeId1;subTypeId2....
+#      subTypeId为语言的id，可以在 androidNative/LatinIME/java/res/xml/method.xml 中获取
+#      比如强制设置输入法为英文：com.android.inputmethod.latin/.LatinIME;-921088104
+# 默认：none
+config_string_function_wifi_imm_method_subtype=none
+
+# key：用于配置重新显示加载圈的时长，该配置不会对第一次进入FTI的加载圈时长有影响
+# value: 显示加载圈的时长，单位是毫秒
+# 默认：0
+config_integer_reloading_view_delay=0
+
+# 定义：在连接上Wi-Fi后，是否需要将焦点移动到该热点条目上
+# 范围：false/true  不滚动焦点/滚动焦点
+# 默认：false
+enable_function_scroll_to_connected_wifi=false
+
+# 定义：电视助手页面中使用哪个产品对应的二维码图片
+# 范围：目前选项：[maxhub_share,gaia_share]
+# 默认：maxhub_share
+config_string_function_assistant_qrcode=gaia_share
+
+# key: TIF 的channel 页面，是否加上多媒体通道，该属性只对TIF架构有效
+# value: true/false
+# 默认：false
+enable_function_tif_source_list_add_media_source=false
+
+# key: 欢迎页面右下角显示广告提示
+# value: true/false
+# 默认：false
+enable_function_welcomepage_show_advertising_tips=false
+
+# key: 是否开启 RecyclerView 的硬件加速
+# value: true/false
+# 默认：true
+enable_function_recyclerview_hardware_accelerated=true
+
+# key: 是否在PinCode界面显示跳过按钮
+# value: true/false
+# 默认：false
+enable_function_skip_pin_code=false
+
+# key: TVS-165159: 印度BEE能效提示，Home模式切Store模式时需要提示用户
+# value: true/false
+# 默认: false, 不打开
+enable_function_india_energy_tips=false
+
+# key: PT200027-1294: 通道列表的排序和tvapi的排序保持一致
+# value: true/false
+# 默认: false, 不打开
+enable_function_source_sort_by_tvapi=false
+
+# key: 配置不在0~16之间的DTV的deviceID
+# value: int
+# 默认: -1 无效ID
+config_number_function_legal_dtv_deviceId=-1
+
+# key: 启用数字角标风格
+# value: true/false
+# 默认: false, 不打开
+enable_function_digital_corner_mark=false
+
+# key: 启动手机遥控器服务
+# value: true/false
+# 默认: false, 不打开
+enable_function_start_bytello_service=false
+
+# key: 在FTI下禁用的APP包名
+# value: 包名
+# 默认：CVT_NULL
+config_string_function_disable_app_under_fti=CVT_NULL
+# key: 是否单独打开ECO能耗确认功能（具体要求，参考JIRA#TVS-280388）
+# value：true/false
+# 默认：false, 不打开
+enable_function_eco_energy_confirm=false
+# key: 国家列表是否按照英文的首字母排序
+# value：true/false
+# 默认：false, 按照api给的顺序显示
+enable_function_sort_country_in_en=false
+# key: 启用TV通道作为PageTifChannel的默认焦点
+# value: true/false
+# 默认：false，不启动
+enable_function_default_focus_to_tv_source=false
+# key：是否支持wifi功能
+# value：true/false
+# 默认：true
+enable_function_support_wifi=true
+# key：是否启用轮询获取通道功能,10S中每隔500ms查询一次通道列表
+# value：true/false
+# 默认：false
+enable_function_refresh_sources=false
+
+# 定义：是否限制Wi-Fi密码只能输入指定字符
+# 范围：true/false
+# 默认：true，默认限制Wi-Fi的密码字符范围
+enable_function_limit_wifi_password_input=true
+
+# 定义：切页是否支持镜像操作：切到阿拉伯语，按左键切到下一页
+# 范围：true/false
+# 默认：true，支持镜像操作
+enable_function_page_support_rtl=true
+############################### LiteTvProvision end ##############################
+
+
+############################### LiteSettings start ##############################
+
+# 0: Enable all animations
+# 1: Disable fragment's exiting animations
+# 2: Disable fragment's entering and exiting animations
+reduce_motion_level=1
+# 0: disalbe show auto scan setting menu before scan
+# 1: enable show auto scan setting menu before scan
+enable_select_auto_scan_type=1
+# default outer address
+net_check_outer_default_address=cn.cvte.com
+# default dns address
+net_check_dns_default_address=www.baidu.com
+# whether show logs in release environment
+enable_log_in_release_mode=0
+# option menu's default dismiss time
+option_menu_default_dismiss_time=15
+
+# option screen_saver show time after no user's action second
+options_screen_saver=0,60,120,180,300
+
+#show/hide ethernet element when wifi enabled.
+#1: \u7F51\u7EDC\u8FDE\u63A5\u66F4\u6362\u4E3A\u65E0\u7EBF\u7F51, \u5982\u679C\u7F51\u7EBF\u8FDE\u63A5, \u7F51\u7EDC\u8FDE\u901A, \u663E\u793A\u6709\u7EBF\u7F51\u6761\u76EE.
+#0: \u7F51\u7EDC\u8FDE\u63A5\u66F4\u6362\u4E3A\u65E0\u7EBF\u7F51, \u4E0D\u663E\u793A\u6709\u7EBF\u7F51\u6761\u76EE.
+enable_ethernet_show_when_wifi_on=1
+
+# use static ip config to use static wifi ip or not; 0:no, 1:yes;
+option_use_static_ip=0
+
+#enable the default wifi password is invisible;default is 0;
+en_default_password_invisible=1
+
+#enable wifi pass word length unlimited \uFF1B0 disable \uFF0C1 enable
+en_wifi_pass_word_length_unlimited=0
+
+#enable mb as unit;default is 0;
+en_mb=0
+
+#enable reset device name when system's languageChanged;default is 0;
+en_reset_device_name_when_language_changed=0
+
+# 0/1 enable show password when before reset in the hotel mode; default is 0;
+hotel_mode_password_reset=0
+
+# 0/1 reset_timezone_to_default; default is 0;
+reset_timezone_to_default=0
+
+# bluetooth remote controls list, divide by ",", which can be auto paired
+op_bluetooth_remote_controls=RemoteB017,BT_Smart_RC001
+
+# define rssi(distance) for bt rc auto pair condition, more larger more closer
+# range [-100, 100], ez. -65(1m), -100(no limit)
+def_bluetooth_rc_auto_pair_rssi=-100
+
+# define low battery notification limit, default 20%
+def_bluetooth_rc_low_battery_limit=20
+
+# define retry count for low battery check on boot, 1000s
+def_bluetooth_rc_low_battery_check_retry_count=5
+
+# define connect failure time out, default 10s
+def_bluetooth_rc_connect_timeout=10000
+
+# max length for device name, default(32)
+def_device_name_max_length=32
+
+# 0/1 enable manual ip even if network wired is not connected
+en_manual_ip_always_on_network_wired=0
+
+# 0/1 enable use specific country language protocol
+use_specific_country_language_protocol=0
+
+# 0/1 enable use flash num which is calculate
+en_calculate_flash=0
+
+en_wifi_password_error_mode=1
+
+en_hide_ap_when_wifi_enable=1
+
+# 0/1 enable to deep into the external 3rd app.
+en_goto_external_ime_jinpin=0
+
+# 0/1 allow the reset to add flag FLAG_RECEIVER_FOREGROUND
+en_allow_receiver_foreground=0
+
+# 0/1 disable/enable open hotel mode to hide the reset item
+en_hotel_mode_hide_reset=0
+
+# 0/1 disable/enable show password when click system Recovery
+en_system_lock_show_password_reset=1
+
+# 0/1 disable/enable show password follow system lock or hotel mode
+en_show_password_reset_follow_system_lock_or_hotel_mode=1
+
+# the "set current inputMethod" page will ignore these package inputMethod
+# you can use "|" to split package like "com.google.android.googlequicksearchbox|com.android.inputmethod.latin"
+ignore_input_method_packages=com.google.android.googlequicksearchbox|com.google.android.katniss
+
+# 0/1 开启连接或忘记wifi密码的弹窗的定制UI
+en_wifi_connect_forget_custom_dialog=0
+
+# 0/1 显示wifi连接中状态
+en_wifi_connecting_status=0
+
+# 定义：在Wi-Fi连接成功后，是否需要提示
+# 范围：0/1
+# 默认：0 连接成功，但是不提示
+en_wifi_tips_connect_success=0
+
+en_new_style=0
+
+# 如果有此属性，则优先加载此属性的值作为设备名，否则取 ro.product.model 属性的值，作为默认设备名
+def_special_device_name=S4K-50E03
+
+# 0/1 不显示/显示蓝牙连接失败的Toast
+en_show_bluetooth_connect_failed_toast=1
+
+# 0/1 配对后不连接/连接
+en_connect_after_pairing=1
+
+# 设置检查version文件的文件名，默认为空,
+# 若设置了此名称
+# 则本地升级就会额外检查是否存在该文件且文件中的version=属性是否与当前软件的BUILD_TIME属性相同
+# 若不存在该文件 或 文件中不含version=属性 或 属性值与BUILD_TIME相同  均不会进行本地升级操作
+local_upgrade_check_sum_file_name=cvte_checksum_img.txt
+
+# 配置Spinner控件的选择点大小
+spinner_selected_dot_size=0
+
+spinner_default_dot_size=0
+
+# 定义：在加载静态壁纸的时候，是否需要加载中的图片
+# 范围：0/1
+# 默认：0 不需要加载中的图片
+wall_paper_need_preview_icon=0
+
+# 定义：是否显示蓝牙设置正在连接的状态
+# 范围：0/1
+# 默认：0 不显示正在连接的状态
+en_bluetooth_connecting_status=0
+
+# 定义：是否支持断开Wi-Fi，不直接提示forget
+# 范围：0/1
+# 默认：0 不支持断开Wi-Fi，直接提示forget
+en_disconnect_wifi=0
+
+# 定义：是否在执行系统复位的时候，显示转圈
+# 范围：0/1
+# 默认：0 不显示转圈
+en_system_reset_show_loading=0
+
+#定义：CustomDialog的editText是否使用自己的资源进行overlay
+#范围：0/1
+#默认：0 不使用自己的资源。使用默认的资源
+enable_custom_dialog_edit_overlay_background_function=0
+
+# 定义：是否需要在切换自动获取时间的时候，通知APi当前的状态（9632在没有网络的时候，设置为auto，需要同步Tv时间）
+# 范围：0/1 不通知/通知
+# 默认：0 不通知
+en_set_time_mode_in_time_auto=0
+# 定义：指定的timezone id 在获取StandardName 的时候，使用地方的名字
+# 范围：timeZone id，用"," 分开,例如：Asia/Tehran
+# 默认：none
+config_list_timezone_use_location=none
+
+# 定义：在输入Wi-Fi密码的时候，强制设置输入法的语言类型,
+# 范围：格式为 输入法;subTypeId1;subTypeId2....
+#      subTypeId为语言的id，可以在 androidNative/LatinIME/java/res/xml/method.xml 中获取
+#      比如强制设置输入法为英文：com.android.inputmethod.latin/.LatinIME;-921088104
+# 默认：none
+config_string_function_wifi_imm_method_subtype=none
+
+# 定义：在连接上Wi-Fi后，是否需要将焦点移动到该热点条目上
+# 范围：false/true  不滚动焦点/滚动焦点
+# 默认：false
+enable_function_scroll_to_connected_wifi=false
+
+# 定义：频繁且快速打开与关闭Wi-Fi、热点、自动获取IP等相关操作时，是否提示操作频繁
+# 范围：0/1 特别注意：此配置比较特殊，当为0时返回的是false,但是代码里做了取反的操作。所以虽然为false，但是默认与配置为0的时候代表弹出操作频繁的提示
+#      当为1时，返回的是true,但是代码里做的取反的操作，所以当取1时为不弹出操作频繁的提示。
+#      因为是之前开发留下的逻辑问题，无法修改成正向的，使用者应该特别注意这个问题，使用前一定要参考以前的做法，以确保统一。
+# 默认：0
+en_mute_when_operation_busy_net=0
+
+#定义：是否只通过有线的打开与关闭来设置Wire Network显示与隐藏
+#范围：false/true 不只是通过有线的开关来控制Wire Network的显示/只通过有线的开关来控制Wire Network的显示
+#默认：false
+enable_function_network_wired_show_only_by_ethernet_connect=false
+
+#定义：Auto Attach为Off时，Clock可选，TimeZone和Daylight Saving不可选。kb: https://kb.cvte.com/pages/viewpage.action?pageId=172619466
+#范围：false/true 不开启timer规范/开启timer规范
+#默认：false，兼容以前做法，在新版本中强制按照规范实现
+enable_function_timer_specification=true
+
+#key：定义蓝牙dongle产品id列表
+#value：hex, dongle product id
+#默认：0xb761
+def_bluetooth_product_ids=0xb761
+
+#key: 定义免驱动dongle产品id列表
+#value：hex, dongle product id
+#默认：0x0602,0x0603
+config_list_function_free_driver_pids=0x0602,0x0603
+
+#0/1 无/有 内置的蓝牙模块
+#658板卡使用内置蓝牙模块,内置蓝牙模块优先级最高，就算插入免驱遥控也是正常使用
+en_bluetooth_on_board=1
+
+# 定义：9632平台上，在已连接一个蓝牙音响下，去连接新的设备，会先将新设备断开，再重新连接（避免系统在配对后自动连接导致连接超时）
+#      该问题需要同步让原厂修改，但客户需求比较急，先在ui规避该问题，后续该配置需要去掉
+# 范围：false/true 连接前不执行断开/连接前执行断开
+# 默认：false
+enable_function_bluetooth_disconnect_before_connect=false
+
+# 定义：在连接之前，如果有其他已连接的设备，在断开后其他设备后，需要延时指定的时间在执行连接动作
+# 范围：大于等于0的整数
+# 默认：0
+config_number_function_bluetooth_disconnect_delay_time=0
+
+# key: SC200018-59: 是否启用Sound Out模式，规范：https://kb.cvte.com/pages/viewpage.action?pageId=88731665
+# value: true/false
+# 默认: false, 不打开
+enable_function_sound_out_mode=true
+
+# 定义：9256平台，在蓝牙开启后进行扫描，会影响蓝牙回连，导致失败
+# 范围：true/false 蓝牙开启后是否进行扫描
+# 默认：true
+enable_function_scan_after_bluetooth_turn_on=true
+
+# 定义：JIRA#MD210099-178 , 是否只能在蓝牙单独听页面连接手机
+# 范围：true/false
+# 默认：false
+enable_function_connect_phone_only_on_bt_audio_only_page=false
+
+
+########### DVB begin ###########
+# 功能：定时开/关机选项
+# 类型：数字列表
+# 接口1：ITVApiSystemOnOffTime.eventSystemOnOffTimeGetOnTime
+# 接口2：ITVApiSystemOnOffTime.eventSystemOnOffTimeGetOffTime
+# 范围：-1：Off；0：Once；1~7：Monday~Sunday
+# 说明：除了Off，Once，其他从Monday到Sunday的组合，可以任意搭配，写法是从小到大，从左往右写，组合长度从1到7天均可
+# 注意：不要重复，逗号间是纯数字
+op_on_off_timer=-1,0,1234567,12345,123456,67,7
+
+
+# 定义：定时开关机是否支持自定义
+# 范围：true/false 使用自定义/从op_on_off_timer配置获取
+# 默认：true
+enable_function_custom_set_on_off_timer=true
+
+# 定义：是否将时间的数字转为波斯数字
+# 范围: true/false
+# 默认: false
+enable_function_time_use_persian_number=false
+
+
+# 定义：是否过滤没有名字的蓝牙设备
+# 范围: true/false
+# 默认: false
+enable_function_filter_nameless_bt_device=true
+
+# 定义：时间编辑页面是否强制左到右布局
+# 范围：true/false
+# 默认：false
+enable_function_time_edit_ltr=false
+
+# no action standby timer options (per sec.)
+options_standby_timer=0,10800,14400,18000
+
+# 定义：JIRA#TVS-228174 , 客户需要打开的apk名字，如果有配置该属性的话则会走该逻辑
+# 默认：none
+# 注意：因为apk是可以卸载的，FAE一旦配置该项，则需要将其他的系统属性隐藏，需要自行检查，或者可以预装apk，不让卸载，看情况选择
+config_device_info_apk_name=none
+
+# 定义：存在已配对设备时，延迟扫描蓝牙设备
+# 范围：大于等于0的整数，单位ms
+# 默认：0
+config_number_function_bluetooth_start_scan_delay_time=5000
+
+# 定义：当点击系统复位弹出密码输入框时是否显示输入法
+# 范围：true/false
+# 默认：false 默认不显示输入法
+enable_show_input_method_when_system_reset=false
+
+# 定义：Wifi连接超时时间
+# 范围：大于等于0的整数，单位秒
+# 默认：15
+config_number_function_wifi_connect_timeout_s=15
+
+# 定义：密码输入错误时是否提示"密码错误"
+# 范围：true/false
+# 默认：true 默认提示"密码错误"
+enable_show_toast_when_password_error=true
+
+# 定义：是否限制Wi-Fi密码只能输入指定字符
+# 范围：true/false
+# 默认：true，默认限制Wi-Fi的密码字符范围
+enable_function_limit_wifi_password_input=true
+
+# 定义：是否在网络设置页面显示wifi列表
+# 范围：true/false
+# 默认：false，默认不显示，需要跳转到下一级连接WiFi
+enable_function_show_wifi_on_network_page=false
+
+# 定义：是否在镜像语言不镜像存储界面信息
+# 范围：true/false
+# 默认：false，默认镜像
+enable_no_reverse_storage_info=false
+############################### LiteSettings end ##############################
+
+
+############################### LiteTvGlobalUI start ##############################
+
+# global inputsource auto dismiss time (default 15s, 0 means off)
+delay_auto_dismiss_input_source=15000
+# 0/1: disable/enable auto switch source on inputsource auto dismiss
+en_input_source_auto_switch=0
+
+# 0/1: disable/enable dismiss inputsource when click input again
+en_dismiss_input_source=0
+
+# 0/1: disable/enable unmute volume when dispatch volume down keyevent
+unmute_on_volume_down_key=1
+
+# 0/1: disable/enable volume bar need change to red color when value between 90 to 100
+en_volume_bar_need_red=0
+
+# volume bar auto dismiss time (default 3s)
+delay_auto_dismiss_volume_bar=3000
+
+# auto sleep timer options (per sec.)
+options_sleep_timer=0,900,1800,2700,3600,5400,7200,14400
+
+# config use eyesafeIcon or not; 1:use;0:no use; default is 0;
+use_eyesafe_icon_videotex=0
+
+# 配置一键转七键需要识别的按键板名称，不同平台按键板名称可能不同，需要配置
+custom_keypad_device_name=Keypad
+
+# 0/1: disable/enable seven key to one key
+en_one_key_to_seven_key=1
+# one key 判定长按时间的阈值
+one_key_long_press_threshold=600
+# 0/1: disable/enable one key 的按键是否转发给 hotkey
+one_key_is_forward_to_hot_key=0
+# 0/1: disable/enable one key 是否开启长按的时候先触发短按，然后经过一个间隔时间再触发长按，默认关闭
+one_key_enable_long_press_pending_time=0
+# one key 长按的时候先触发短按，然后经过一个间隔时间再触发长按，此项为该间隔时间的配置，默认为 1000ms
+one_key_long_press_pending_time=1000
+# 以下 5 个参数，需要各个平台根据自己系统按键板的参数配置。获取方式可以打印出按键板按键事件的 KeyEvent 和 InputDevice，里面有以下信息。
+# one key 转发 keypad 按键时候需要的参数。Flags indicating which meta keys are currently pressed.
+one_key_meta_state=0
+# one key 转发 keypad 按键时候需要的参数。The device ID that generated the key event.
+one_key_device_id=1
+# one key 转发 keypad 按键时候需要的参数。Raw device scan code of the event.
+one_key_scan_code=80
+# one key 转发 keypad 按键时候需要的参数。The flags for this key event。从系统中获取到的是16进制，需要转换成十进制来配置
+one_key_flags=8
+# one key 转发 keypad 按键时候需要的参数。The input source such as {@link InputDevice#SOURCE_KEYBOARD}.从系统中获取到的是16进制，需要转换成十进制来配置
+one_key_source=257
+
+# 乐华信源切换功能，注意不要与open_iqiyi_sourcedetect_function一同开启 0/1 off/on
+open_hdmi_autoswitch_function=0
+
+# 0/1 enable display the real time of sleep time; default is 0
+en_real_sleep_time=0
+
+# 0/1 enable intercept key coe out side of tvsetting
+en_intercept_keycode_outside_of_tv=0
+
+one_key_long_press_interrupt_time=600
+
+# 0/1 enable show lower memory dialog.
+en_show_lower_memory_tip=0
+
+# 0: disable sound menu items when picture mode is OPTION_PICTURE_MODE_ENERGY_SAVING
+# 1: enable sound menu items when picture mode is OPTION_PICTURE_MODE_ENERGY_SAVING
+# default value is 1.
+enable_sound_menu_item_in_eyesafe_mode=1
+
+# 0: disable input source list ui when user inputs KEYCODE_INPUT KeyEvent in other apps.
+# 1: enable input source list ui when user inputs KEYCODE_INPUT KeyEvent in other apps.
+# default value is 0
+enable_global_input=1
+
+# 0: disable TIF Functions
+# 1: enable TIF Functions
+# default value is 0
+# defined by zhangfan, TIF Function properties
+enable_tif_tv=0
+
+# 0 : disable
+# 1 : enable
+# some state may cause long click send down up down down...  it will cause some problem in one2seven function. But this is only a batch,root problem is in system.Shouldn't open it
+batch_for_long_click_error=0
+
+# 0 : disable
+# 1 : enable
+# disable/enable power on/off the back light.
+en_auto_screen_off=0
+
+# 0 : disable
+# 1 : enable
+# disable/enable auto reboot on a specified time.
+enable_auto_reboot_on_specified_time=0
+
+# auto reboot time,eg : 3,0，it means device will reboot on 3:00.
+enable_auto_reboot_time=3,0
+
+# 0: disable NavigationSlippingUI in GlobalUI, close relevant functions
+# 1: enable NavigationSlippingUI in GlobalUI, open relevant functions
+# default value is 0
+# Notice:
+#          <1> if enable this function, please ensure the platform has a KeyCode named KEYCODE_IR_MOUSE=1072, and worked OK
+#          <2> CvtKeyCode must be much more bigger than 1.3
+#          <3> Kb Rule URL: https://kb.cvte.com/pages/viewpage.action?pageId=88724977
+en_global_slipping_ui=0
+
+# 0: NavigationSlippingUI顺序：鼠标--菜单--关闭
+# 1: NavigationSlippingUI顺序：菜单--鼠标--关闭
+# 默认0
+en_global_slipping_ui_priority_menu=0
+
+# 0: disable showing dbx-tv function ui
+# 1: enable showing dbx-tv function ui
+# default is 0, dbx-tv function is not for free, when open this function need to ask for CVTE PM
+# Notice:
+#           <1> prd on kb: https://kb.cvte.com/pages/viewpage.action?pageId=152976047
+#           <2> dbx-tv function: https://kb.cvte.com/pages/viewpage.action?pageId=22493684
+enable_dbx_tv_ui=0
+
+# 0: disable showing yug-tv ui
+# 1: enable showing yug-tv function ui
+enable_yug_tv_ui=0
+
+# this prop meaning: dbx-tv function ui standby time when dbx-tv function is active and dbx-ui is showing.
+# default value is 20 seconds, from dbx function discussion meeting
+# @xukangtai @tanyongshan
+dbx_tv_ui_standby_time=20000
+
+########### StoreMode begin ###########
+# 模式1：多张全屏图片，类似屏保轮播，支持标题 label.png 固定不动，需要配合导入 1080P图片到 $config/store_gallery/*.png
+# 模式2：单张图片 $config/label.png，当模式1未配置，优先检查配置目录下次问题，如果存在则为单张图片固定显示
+# 模式3：多张ICON图片，纵向上/下滚动，支持标题ICON固定不动，内容ICON定时滚动，需要配合导入多张图片到 $config/store_photos/*.png ，可自定义图片名为 00.png, 01.png 来定义图片显示列表顺序
+
+# 功能：电子标签-模式1
+# 类型：开关
+# 范围：0-关，1-开
+# 默认值：0
+# 说明：打开此配置，必选导入 store_gallery/*.png 1080P图片，否则无效
+enable_store_mode_pic_show_with_gallery=0
+
+# key：卖场模式，跳转多媒体播放指定的视频文件
+# value：true/false，默认为false
+# 注释：打开此配置，指定目录下需有 mp4 视频文件，否则播电子标签
+enable_function_store_mode_show_customer_video=false
+
+# key：卖场模式，配置读取指定路径文件夹下的所有视频文件
+# value：由PL配置路径，默认值为空(建议配置 /vendor/menu_config_xml/store_video/)
+# 注释：因为是跳转多媒体播放视频，若配置路径多媒体无法访问就无法播放，需要PL自检确认
+config_string_function_store_mode_show_customer_video=none
+
+# 功能：电子标签显示区域
+# 类型：Rect（x,y,w,h），单位px(以1080P为准)
+# 范围：x=[0,1920), y=[0,1080), w=[1,1920], h=[1,1080]
+# 默认值：0,0,350,1080
+# 说明：x-左上角x坐标，y-左上角y坐标，w-显示宽度，h-显示高度
+# 备注：源图片按Rect要求进行拉伸显示
+store_picture_rect=0,0,1920,1080
+
+# 功能：电子标签显示时长
+# 类型：整型，单位毫秒
+# 范围：>= 0
+# 默认值：0（一直显示）
+# 说明：显示 M 秒之后，自动隐藏
+store_mode_showing_time=15000
+
+# 功能：电子标签隐藏时长
+# 类型：整型，单位毫秒
+# 范围：>= 0
+# 默认值：0（与显示时长保持一致）
+# 说明：隐藏 N 秒之后，自动显示
+store_mode_hiding_time=10000
+
+# 功能：电子标签ICON列表类型，自动滚屏方向
+# 类型：整型
+# 范围： 0：往上滚，1：往下滚
+# 默认值：0（往上滚）
+# 说明：如果配置了标题ICON（store_have_header），标题不滚
+store_scroll_down=0
+
+# 功能：电子标签ICON列表 是否需要标题
+# 类型：整型
+# 范围： 0：无标题，1：有标题
+# 默认值：1：$config/store_mode/第一张ICON 作为标题ICON
+# 说明：如果配置了标题ICON，$config/store_mode/第一张ICON 作为标题ICON；
+store_have_header=1
+
+# 功能：电子标签标题ICON显示宽度
+# 类型：整型，单位px单位px(以1080P为准)
+# 范围：> 0
+# 默认值：502
+# 说明：将 $config/store_mode/第一张ICON 宽度拉伸到配置值
+store_header_width=502
+
+# 功能：电子标签标题ICON显示高度
+# 类型：整型，单位px单位px(以1080P为准)
+# 范围：> 0
+# 默认值：142
+# 说明：将 $config/store_mode/第一张ICON 高度拉伸到配置值
+store_header_height=142
+
+# 功能：电子标签列表每个ICON显示宽度
+# 类型：整型，单位px单位px(以1080P为准)
+# 范围：> 0
+# 默认值：302
+# 说明：将 $config/store_mode/*.png 宽度拉伸到配置值
+store_item_width=302
+
+# 功能：电子标签列表每个ICON显示高度
+# 类型：整型，单位px单位px(以1080P为准)
+# 范围：> 0
+# 默认值：140
+# 说明：将 $config/store_photos/*.png 高度拉伸到配置值
+store_item_height=140
+
+# 功能：电子标签列表每个ICON的滚动时长
+# 类型：整型，单位ms
+# 范围：> 0
+# 默认值：2000
+# 说明：当ICON过多，列表超屏，会自动滚动；自动滚动时，没一个ICON距离，滚动动画时长为此配置的时长
+store_item_scroll_speed=2000
+
+# 功能：电子标签列表两个ICON之间的滚动间隔
+# 类型：整型，单位ms
+# 范围：> 0
+# 默认值：5000
+# 说明：当ICON过多，列表超屏，会自动滚动；自动滚动每次滚动一个ICON的高度距离，然后暂停此配置的时长，再滚动下一个ICON
+store_item_scroll_gap=5000
+
+# 功能：电子标签列表第一个ICON距离屏幕顶部/HEADER距离
+# 类型：整型，单位px(以1080P为准)
+# 范围：> 0
+# 默认值：14
+store_item_1st_pic_padding=14
+########### StoreMode end ###########
+
+#配置需要屏蔽USb接入弹窗的应用的包名，package可配置多个，如需配置多个用英文逗号隔开，默认为自己的开机向导"com.cvte.tv.provision"
+disable_show_usb_dialog_pkg=com.cvte.tv.provision
+# 0为counter,1为timer
+en_long_press_by_timer=1
+# 是否启用五键功能菜单
+en_five_key_menu=0
+
+# 配置需要进行自动跳转的信号源，默认只有HDMI
+auto_switch_input_source=HDMI
+
+#配置五键功能在哪些apk名单列表上面不显示
+navigation_filter_apk=com.cvte.tv.launcher,com.cvte.tv.media,com.cvte.tv.appstore
+
+# 功能：熊猫定制五键功能
+# 范围：0/1
+# 默认值 0 不开启
+en_panda_five_key_menu=0
+
+# key: 配置navigation功能在哪些apk名单上面显示，
+# value: apk list
+# 注释: 此属性配置时，navigation_filter_apk将会失效
+config_list_function_navigation_specified_apk=CVT_NULL
+
+# key: 配置 TCL 客户的倒计时提示语，替换掉公版的倒计时圆圈
+# value：false/true 不打开/打开
+# 默认：false
+enable_function_tcl_remain_time_view=false
+
+# key: 数高35X、920定制五键功能
+# value: true/false
+# 注释: false 不开启
+enable_function_shugao_five_key_menu=false
+
+# key: 在onekey启动按键锁功能，锁定时onekey菜单功能长按提示已锁住
+# value: true/false
+# 注释: false 不开启
+enable_function_keylock_on_onekey=false
+
+#配置空间不足，打开卸载应用页面的action
+config_string_function_uninstall_app=android.intent.action.MANAGE_PACKAGE_STORAGE
+
+# key: 控制 Store Mode 展示的时候能不能被用户打断；客户需求：Store Mode 展示的时候用户有操作的话，Store Mode 消失，不影响用户操作。用户不操作后再展示 Store Mode。
+# value: true/false
+# 注释: false 不开启
+enable_function_yug_store_mode_can_interrupt_by_user=false
+
+# key: 控制 NavigationHandler 中使用的 MotionUtil 内部模拟滚动的触摸事件的步进
+# value: 正整数 0/1/2... 默认使用20
+# 注释: 每一个模拟滚动的触摸事件之间相隔的坐标像素距离
+config_number_function_navigation_step=20
+
+# key: 控制inputActivity是否只在桌面时才显示（需配置enable_global_input=1）
+# value: true/false
+# 注释: true：inputActivity只在桌面显示
+enable_function_input_activity_only_in_home=false
+
+# key: 控制是否在网络状况改变的情况下通知
+# value: true/false
+# 默认: false 不开启
+enable_function_alert_connectivity_change=false
+
+# key: 控制是否调换一键转七键中，音量加减的位置
+# value: true/false
+# 默认: false 不调换
+enable_function_one_key_to_seven_key_swap_volume=false
+
+# key: C厂音效UI效果(参考dbx)
+# value: true/false 音量加减调出类似dbx的音效效果，可切换模式
+# 默认: false 不使用
+enable_function_use_cvte_volume_style=false
+
+# key: C厂音效UI详情自动消失时间
+# value: 5000/10000/15000 多少毫秒后有缩回的动画效果
+# 默认：5000
+config_number_function_volume_ui_dismiss=5000
+
+# key: 一键转七键的菜单是否从 config_list_one_key_menu 配置获取，因为该条目有默认值，所以添加该功能控制开关
+# value: true/false 一键转七键的菜单是否从 config_list_one_key_menu 配置获取
+# 默认: false 不使用
+enable_function_onekey_menu_by_config=false
+
+# key: 一键转七键菜单功能配置，配置决定菜单的条目、顺序。配置的条目会显示，菜单的顺序取决于配置的顺序
+# value: POWER/电源，MENU/菜单，SOURCE/信源，CHANNEL_UP/频道+，CHANNEL_DOWN/频道减，VOLUME_UP/音量加，VOLUME_DOWN/音量减,FIND_REMOTE/找遥控器
+# 默认：POWER,MENU,SOURCE,CHANNEL_UP,CHANNEL_DOWN,VOLUME_UP,VOLUME_DOWN
+config_list_one_key_menu=POWER,MENU,SOURCE,CHANNEL_UP,CHANNEL_DOWN,VOLUME_UP,VOLUME_DOWN
+
+# key: Cvte横版音量条ui
+# value: true/false 显示横版音量条ui
+# 默认: false 不使用
+enable_function_use_linear_volume_style=false
+
+# key: 是否显示mute图标
+# value: true/false 显示/不显示
+# 默认：true 显示
+enable_function_show_mute_icon=true
+
+# key: 是否在左上角显示mute图标，客户定制需求
+# value: true/false 左上角显示/默认显示
+# 默认：true 左上角显示
+enable_function_show_mute_in_left_corner=false
+
+# key: 在启动global input时是否拦截，显示toast
+# value: true/false 拦截/不拦截
+# 默认：false 不拦截
+enable_function_show_toast_when_press_input=false
+
+# key: 空间不足提示点击clean时跳转到指定应用包名
+# value: package name
+# 默认：CVT_NULL
+config_function_uninstall_app_package=CVT_NULL
+
+# key：提示音量能耗的阈值，前提条件是enable_function_energy_confirm=true
+# value：0到100的整数
+# 默认：-1
+config_number_function_volume_energy_value=-1
+
+# key: 音量条显示位置
+# value: 可选项：CENTER:正中间
+#               CENTER_RIGHT:中右
+#               CENTER_LEFT:中左
+#               CENTER_FULL_SCREEN:满屏，取决于图标大小
+#               HEADER_CENTER:中上
+#               HEADER_LEFT:左上角
+#               HEADER_RIGHT:右上角
+#               FOOTER_RIGHT:右下角
+#               CENTER_LOWER:中下,
+#               FOOTER_LEFT:左下角
+#               RIGHT_WITHOUT_MARGIN:右上角，没有边距
+#               FOOTER_RIGHT_WITHOUT_MARGIN:右下角，没有边距
+#               CENTER_LINEAR:中下
+# 默认：CENTER
+config_function_volume_custom_location=CENTER
+
+# key: 背光View显示位置
+# 默认：CENTER
+config_function_back_light_custom_location=CENTER
+
+# key：用于控制在storeMode下，重启电视，是否需要提示退出StoreMode
+# value：true/false 提示/不提示
+# 默认：true 提示用户是否退出StoreMode
+enable_function_show_exit_store_mode=true
+
+# 定义：是否不显示input source列表中的hdmi设备名
+# 范围：0/1
+# 默认：0 显示
+# 说明：历史配置项，与 LiveTvGlobal 保持一致格式，所以格式没按照最新规范
+disable_input_source_hdmi_device_name=0
+
+# 定义：是否根据SoundOutMode显示不同的声音图标
+# 范围：true/false
+# 默认：false 
+# 说明：false 不根据sound out mode切换声音图标
+#      true 根据5种不同的声音输出模式显示不同的图标（SPEAKER/SPDIF/ARC/BLUETOOTH/HEADPHONES）
+enable_function_volume_icon_by_sound_out_mode=false
+
+# 定义：是否处理语音相关按键
+# 范围：true/false 处理/不处理
+# 默认：false 不处理
+enable_function_speech_key_handler=false
+
+# 定义：是否监听开机广播在开机动画完成后启动卖场模式
+# 范围：true/false 开机广播后启动卖场模式/服务启动时启动卖场模式
+# 默认：false
+enable_function_boot_up_store_mode=false
+
+# 定义：OneKey菜单是否显示在屏幕顶部无边距的位置
+# 范围：true/false 顶部无边距/顶部有边距
+# 默认：false
+enable_function_one_key_top_center=false
+
+# 定义：OneKey菜单是否显示在屏幕底部的位置
+# 范围：true/false 底部位置/非底部位置
+# 默认：false
+enable_function_one_key_center_lower=true
+
+# 定义：音量UI使用单独的window（降低内存消耗）
+# 范围：true/false
+# 默认：false
+enable_function_alone_volume_window=true
+
+# 定义：宽度大于0时，使用黑边框window，处理特殊圆角屏幕
+# 范围：0-1080
+# 默认：0，不显示黑边框
+config_number_function_black_frame_width=0
+
+# 定义：是否使用中控
+# 范围：true/false 使用/不使用
+# 默认：false
+enable_function_center_control=true
+
+# 定义：当其它UI（音量条）显示导致自动跳转hdmi弹窗消失时，是否继续跳转
+# 范围：true/false 是/否
+# 默认：true
+enable_function_switch_hdmi_when_ui_detach=true
+
+# back light bar auto dismiss time (default 3s)
+delay_auto_dismiss_back_light_bar=3000
+
+# 定义：当收到背光变化时，收到是否显示背光Bar
+# 默认：false
+enable_function_show_back_light_bar=false
+
+# key：tcl洗衣机设备适配style
+# value：true/false，默认为false
+# 注释：tcl洗衣机项目单独适配风格
+enable_tcl_washing_machine_style=false
+
+# 定义：通道信号正常时，卖场模式是否隐藏轮播图片显示
+# 范围：true/false 隐藏/不隐藏
+# 默认：false 不隐藏
+enable_function_hide_pic_when_signal_normal=false
+############################### LiteTvGlobalUI end ##############################
+

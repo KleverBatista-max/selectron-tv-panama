@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.john.jksinbarra">
+    <overlay android:targetPackage="com.cvte.tv.globalui" android:isStatic="false"
+        android:resourcesMap="@xml/mapa"/>
+    <application android:hasCode="false" android:label="JK · Volumen de CVTE"/>
+</manifest>

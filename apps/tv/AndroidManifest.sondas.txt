@@ -1,0 +1,28 @@
+Solo para depurar, incluir tv/sondas en las fuentes de javac y pegar estos receptores dentro de <application>. No distribuir esa compilación.
+    <receiver android:name=".SondaBle" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_BLE" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaVol" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_VOL" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaEntrada" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_ENTRADA" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaBarra" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_BARRA" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaInput" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_INPUT" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaGesto" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_GESTO" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaBle2" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_BLE2" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaToque" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_TOQUE" /></intent-filter>
+    </receiver>
+    <receiver android:name=".SondaCec" android:exported="true">
+        <intent-filter><action android:name="com.john.volpuente.tv.SONDA_CEC" /></intent-filter>
+    </receiver>

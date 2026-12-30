@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.john.entradastv" android:versionCode="2" android:versionName="1.1">
+    <uses-permission android:name="com.john.volpuente.fire.CAMBIAR_ENTRADA" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <application
+        android:allowBackup="false" android:label="Entradas" android:icon="@drawable/icono_entradas_tv"
+        android:banner="@drawable/portada_entradas_tv" android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- 25 dic 2026 (John): sin pantalla propia (NoDisplay) para que el Fire no se quede con los 3 puntitos y se vea la app de detrás. -->
+        <activity android:name="com.john.entradas.ps5.PlayStationActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

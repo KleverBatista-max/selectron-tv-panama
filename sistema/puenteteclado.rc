@@ -1,0 +1,9 @@
+# Teclado virtual del puente. init no podia arrancarlo sin una transicion SELinux
+# (15 dic: "has incorrect label or no domain transition", tambien en permissive).
+# Con `seclabel` explicito init NO calcula la transicion desde la etiqueta del archivo:
+# usa el dominio indicado (shell: el mismo con el que adb ya corre uinput a mano).
+service puenteteclado /system/bin/sh /system/bin/puenteteclado.sh
+    class main
+    user root
+    group root input uhid
+    seclabel u:r:shell:s0
