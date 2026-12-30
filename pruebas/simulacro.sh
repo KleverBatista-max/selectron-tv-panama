@@ -14,7 +14,7 @@ n=${0##*/}; echo "$n $*" >> /data/registro
 case "$n $*" in
  "getprop ro.product.model") echo S4K-50E03;; "getprop ro.boot.selinux") echo permissive;; "getprop sys.boot_completed") echo 1;;
  "id -u") echo 0;; "settings get"*) cat /data/acc 2>/dev/null || echo null;; "settings put secure enabled"*) echo "$4" >/data/acc;; "settings delete"*) rm -f /data/acc;;
- "content write"*) cat >/dev/null;; "pm path"*) [ -f /system/priv-app/PuenteTv/PuenteTv.apk ];; pidof*volpuente*) [ -f /data/viva ];; pidof*) exit 1;; esac
+ "content write"*) cat >/dev/null;; "pm path"*) [ -f /system/priv-app/PuenteTv/PuenteTv.apk ];; pidof*volpuente*) [ -f /data/viva ];; "dumpsys activity service"*) [ -f /data/sorda ] || echo "Teclas enlazada=true";; pidof*) exit 1;; esac
 X
  chmod +x $W/stub/android; for c in getprop setprop id mount restorecon log pm am cmd content settings dumpsys reboot pidof; do ln -s android $W/stub/$c; done
  (cd $W && find cdata system vendor -type f -exec md5sum {} + | sort) > $W.antes; }
@@ -34,6 +34,11 @@ ok "no deja ADB con root al arrancar" "! grep -rq 'adb.root' $W/system"
 touch $W/data/viva; UNA=1 tv /system/bin/jkguardia.sh; ok "primer arranque: permisos, clave, accesibilidad y segundo reinicio" "grep -q '^content call' $W/data/registro && grep -q Teclas $W/data/acc && grep -q '^reboot' $W/data/registro && [ \$(cat $W/data/jk/fase) = listo ]"
 ok "con la app viva entra la tabla JK" "cmp -s $J $I && ro"
 rm $W/data/viva; timeout 2 bash -c "$(declare -f tv); W=$W; tv /system/bin/jkguardia.sh"; ok "si la app muere vuelve el volumen normal" "cmp -s $N $I"
+touch $W/data/viva; UNA=1 tv /system/bin/jkguardia.sh; cmp -s $J $I; ok "app recuperada: vuelve la tabla JK" "[ $? = 0 ]"
+touch $W/data/sorda; timeout 2 bash -c "$(declare -f tv); W=$W; tv /system/bin/jkguardia.sh"; ok "app viva pero sin captar teclas: volumen normal" "cmp -s $N $I"; rm $W/data/sorda
+UNA=1 tv /system/bin/jkguardia.sh; cp $W/data/jk/original/key.xml $W.o; : >$W/data/registro
+E_IR=5 tv -c 'S=/data/local/tmp/jk-parche/parche.sh; dash $S ir && dash $S confirmar && dash $S instalar; r=$?; sleep 6; exit $r' >/dev/null; r=$?; ok "reinstalar encima: para la guardia y conserva el respaldo de fábrica" "[ $r = 0 ] && grep -q 'ctl.stop jkguardia' $W/data/registro && cmp -s $W.o $W/data/jk/original/key.xml"
+E_IR=1 tv -c 'dash /data/local/tmp/jk-parche/parche.sh ir; sleep 3' >/dev/null; ok "reinstalar sin confirmar: la guardia vuelve a arrancar" "grep -q 'ctl.start jkguardia' $W/data/registro"
 p restaurar >/dev/null; ok "restaurar deja TODO idéntico byte a byte" "[ $? = 0 ] && igual && ro"; ok "accesibilidad limpia" "[ ! -s $W/data/acc ]"
 echo "== otro Wisdom Share"; nuevo; echo otro > $W/vendor/app/LiteTvGlobalUI/LiteTvGlobalUI.apk; (cd $W && find cdata system vendor -type f -exec md5sum {} + | sort) > $W.antes
 E_IR=5 tv -c 'S=/data/local/tmp/jk-parche/parche.sh; dash $S ir && dash $S confirmar && dash $S instalar; sleep 6' >/dev/null; ok "solo IR y arranque, nada en /system" "[ \$(cat $W/data/jk/fase) = basico ] && [ \$(find $W/system -type f | wc -l) = 1 ] && cmp -s $N $I"

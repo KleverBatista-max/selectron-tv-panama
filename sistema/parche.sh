@@ -51,6 +51,8 @@ ir() {
     cp $IR $D/ir-antes.xml || morir "sin copia de la tabla"
     cp $T/ir-normal.xml $T/ir-jk.xml $D/ || morir "sin espacio"
     rm -f $D/ir-confirmado
+    # Al reinstalar, la guardia no debe cambiar la tabla a mitad de la prueba.
+    [ -f $D/fase ] && setprop ctl.stop jkguardia
     # Red de seguridad: corre aparte, así que funciona aunque se cierre la app.
     setsid sh $T/parche.sh rescate >/dev/null 2>&1 </dev/null &
     poner_ir $D/ir-normal.xml || morir "no se cambió la tabla IR"
@@ -60,6 +62,7 @@ ir() {
 rescate() {
     i=0; while [ $i -lt $ESPERA ]; do [ -f $D/ir-confirmado ] && return 0; sleep 1; i=$((i+1)); done
     poner_ir $D/ir-antes.xml; log -t JK-Parche "nadie confirmó: tabla IR anterior restaurada"
+    [ -f $D/fase ] && setprop ctl.start jkguardia
 }
 
 confirmar() {
@@ -134,6 +137,7 @@ restaurar() {
         am force-stop $P
     fi >/dev/null 2>&1
     rm -f $D/sin-compartir
+    setprop ctl.stop jkguardia
     deshacer || morir "algún archivo no volvió; no apagues el televisor y repite Restaurar"
     setprop ctl.restart vendor.ir_user
     echo "televisor como estaba"

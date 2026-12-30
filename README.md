@@ -61,7 +61,6 @@ El truco: el televisor aprende los códigos infrarrojos de un **Samsung**. Cualq
 - `sistema/parche.sh`: revisa, respalda, instala y restaura. Cada archivo se copia al lado, se compara y se cambia de golpe.
 - `sistema/jkguardia.sh`: termina la instalación tras el reinicio y vigila que la app siga viva.
 - `apps/`: código de las apps del televisor y del Fire TV.
-- `arranque/`: logo y animación de arranque que pone el parche.
 - `ir/samsung.xml`: los códigos (TC9012, dirección `0x0707`).
 - `pruebas/simulacro.sh`: corre el parche real sobre una réplica del disco del televisor.
 

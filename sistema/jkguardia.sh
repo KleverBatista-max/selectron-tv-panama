@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # 1) Primer arranque tras el parche: permisos, clave, accesibilidad, barra nativa y un segundo reinicio.
-# 2) Siempre: si la app JK no está viva, devuelve la tabla IR con teclas de volumen normales.
+# 2) Siempre: si la app JK no está viva Y captando las teclas, devuelve la tabla IR con teclas de volumen normales.
 D=/data/jk; P=com.john.volpuente.tv; IR=/cdata/project_id/1/ir/key.xml
 ESPERA=${JK_ESPERA:-60}
 nota() { log -t JK-Guardia "$1"; echo "$(date '+%F %T') $1" >> $D/guardia.log; }
@@ -14,6 +14,9 @@ poner_ir() {  # copia atómica; solo escribe si la tabla cambia
     [ $r = 0 ] && setprop ctl.restart vendor.ir_user
     return $r
 }
+
+# Viva no basta: sin el servicio de teclas enlazado, F10-F12 no harían nada.
+responde() { pidof $P >/dev/null && dumpsys activity service $P/.PuenteService 2>/dev/null | grep -q 'Teclas enlazada=true'; }
 
 primera_vez() {
     pm path $P >/dev/null || { nota "Android no registró la app: queda la tabla IR normal"; poner_ir $D/ir-normal.xml; echo error-app > $D/fase; return; }
@@ -42,7 +45,7 @@ primera_vez() {
 [ "$(cat $D/fase)" = listo ] || exit 0
 faltas=0
 while [ -f $D/fase ]; do
-    if pidof $P >/dev/null; then
+    if responde; then
         faltas=0; poner_ir $D/ir-jk.xml
     else
         faltas=$((faltas+1)); am start -n $P/.StartActivity >/dev/null 2>&1

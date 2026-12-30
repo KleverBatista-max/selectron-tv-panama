@@ -49,7 +49,7 @@ Con el **control original**, dale OK a **Sí, funciona**.
 
 Dale a **Reiniciar ahora**. El televisor se reinicia **dos veces** y tarda unos 3 minutos. Es normal.
 
-Cuando veas el arranque **JK** y la barra de volumen fina a la derecha, quedó listo.
+Cuando termine, sube el volumen: si ves la barra fina a la derecha, quedó listo.
 
 ## Parte 2 · Pon tu aparato en modo Samsung
 

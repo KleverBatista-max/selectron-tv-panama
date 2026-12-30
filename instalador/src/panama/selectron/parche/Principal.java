@@ -9,8 +9,8 @@ public final class Principal extends Pantalla {
     @Override protected void onCreate(Bundle b) { super.onCreate(b); inicio(); }
 
     private void inicio() {
-        mostrar("Parche JK para Selectron", "Le enseña a tu televisor los controles Samsung (Fire TV, Roku, Apple TV…), "
-                + "cambia el arranque a JK y arregla el volumen y el encendido por HDMI.\n\n"
+        mostrar("Parche JK para Selectron", "Le enseña a tu televisor los controles Samsung (Fire TV, Roku, Apple TV…) "
+                + "y arregla el volumen y el encendido por HDMI.\n\n"
                 + "Antes de tocar nada guarda lo original. Ten a mano el control que vino con el televisor.");
         boton("Instalar todo", this::instalar);
         boton("Código para el Fire TV", this::codigo);
@@ -63,7 +63,7 @@ public final class Principal extends Pantalla {
 
     private void listo(boolean basico) {
         mostrar("Listo", basico
-                ? "Este modelo no es el que hemos probado, así que se instaló solo lo seguro: los controles Samsung y el arranque JK.\n\nReinicia para verlo."
+                ? "Este modelo no es el que hemos probado, así que se instaló solo lo básico: los controles Samsung.\n\nReinicia para terminar."
                 : "El televisor va a reiniciar DOS veces. No lo desenchufes: tarda unos 3 minutos.");
         boton("Reiniciar ahora", () -> enSegundoPlano(() -> { try (Adb adb = pasos().conectarRoot()) { adb.servicio("reboot:"); } }));
     }
@@ -88,7 +88,7 @@ public final class Principal extends Pantalla {
     }
 
     private void confirmarRestaurar() {
-        mostrar("¿Dejar como de fábrica?", "Vuelven el arranque, la tabla de controles y los ajustes originales de ESTE televisor.");
+        mostrar("¿Dejar como de fábrica?", "Vuelve todo lo original de ESTE televisor.");
         boton("Cancelar", this::inicio);
         boton("Sí, restaurar", () -> {
             mostrar("Restaurando", "No apagues el televisor…");
