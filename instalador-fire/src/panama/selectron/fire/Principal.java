@@ -38,6 +38,7 @@ public final class Principal extends Pantalla {
         campos(true);
         mostrar("Parche JK para Fire TV", "En el televisor abre «Parche JK» → «Código para el Fire TV» y copia aquí lo que sale.");
         boton("Instalar", this::instalar);
+        raiz.post(() -> codigo.requestFocus());   // después de que el botón pida el foco
     }
 
     @Override protected void fallo(Exception e) {
@@ -64,6 +65,7 @@ public final class Principal extends Pantalla {
                     linea("Instalando " + apk + "…");
                     try (InputStream i = getAssets().open(apk)) { adb.subir(i, T + apk, 0644); }
                     String r = correr(adb, "pm install -r " + T + apk + "; rm " + T + apk);
+                    if (r.contains("UPDATE_INCOMPATIBLE")) throw new Exception("Este Fire TV ya tiene otra versión de la app JK. No se cambió nada.");
                     if (!r.contains("Success")) throw new Exception(r);
                 }
                 correr(adb, "pm grant " + P + " android.permission.READ_LOGS && settings put global jk_tv_bt " + mac);

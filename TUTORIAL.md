@@ -68,6 +68,9 @@ Apunta al televisor y prueba volumen, silencio y apagado.
 2. En el **Fire TV** ve a Configuración → Mi Fire TV → Acerca de, y presiona 7 veces el nombre del equipo. Regresa, entra a **Opciones para desarrolladores** y enciende **Depuración ADB**.
 3. Instala ahí **Parche-JK-FireTV.apk**.
 4. Ábrela, escribe el código y la dirección, y dale a **Instalar**.
+
+   <img src="docs/img/5-fire.png" width="640" alt="App del Fire TV (captura real)">
+
 5. Tapa la punta del control con la mano y sube el volumen. Si sube, quedó.
 
 ## Parte 4 · Cierra la puerta
