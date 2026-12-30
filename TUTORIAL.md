@@ -2,7 +2,7 @@
 
 No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 
-**Necesitas:** el televisor, **el control que vino con él** y una memoria USB. Calcula media hora.
+**Necesitas:** el televisor conectado a la WiFi y **el control que vino con él**. Calcula media hora.
 
 > [!CAUTION]
 > No desenchufes el televisor mientras diga «Instalando» o esté reiniciando.
@@ -25,12 +25,23 @@ No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 
 4. Sal con **Atrás** hasta que se cierre el menú.
 
-### 2. Instala la app
+### 2. Instala la app en el televisor
 
-1. En una computadora o teléfono, descarga **Parche-JK-Selectron.apk** desde [Descargas](../../releases).
-2. Cópiala a la memoria USB y conéctala al televisor.
-3. Ábrela desde el explorador de archivos del televisor.
-4. Si dice que no se permiten apps desconocidas, entra a **Ajustes**, permítelo y vuelve a abrirla.
+1. En el **televisor** abre **Play Store**, busca **Downloader** (es gratis, icono naranja) e instálala.
+2. Ábrela y acepta los permisos. En la barra de arriba escribe esta dirección y dale a **Next** (Siguiente):
+
+   **`kleverbatista-max.github.io/tv`**
+
+   <img src="docs/img/descargar-1.png" width="420" alt="Dirección escrita en Downloader">
+
+3. Lleva el círculo rojo hasta **Descargar para el televisor** y dale **OK**.
+
+   <img src="docs/img/descargar-2.png" width="560" alt="Página de descarga">
+
+4. Cuando termine, dale a **Install** (Instalar) y luego a **Open** (Abrir).
+5. Si dice que no se permiten apps desconocidas, entra a **Ajustes** desde ese mismo aviso, activa **Downloader** y repite el paso 3.
+
+**¿No encuentras Downloader?** En una computadora abre esa misma dirección, copia el archivo a una memoria USB y ábrelo desde el televisor.
 
 ### 3. Dale a «Instalar todo»
 
@@ -56,25 +67,49 @@ Cuando termine, sube el volumen: si ves la barra fina a la derecha, quedó listo
 
 ## Parte 2 · Pon tu aparato en modo Samsung
 
-**Fire TV:** Configuración → Control de equipos → Administrar equipos → TV → Cambiar TV → **Samsung**.
+**Fire TV.** Los nombres salen en inglés o en español, según tu idioma:
 
-Apunta al televisor y prueba volumen, silencio y apagado.
+1. Entra a **Settings** (Configuración) → **Equipment Control** (Control de equipos) → **Manage Equipment** (Administrar equipos) → **TV**.
+
+   <img src="docs/img/fire-samsung-1.png" width="560" alt="Manage Equipment con TV marcado">
+
+2. Entra a **Change TV** (Cambiar TV), confirma y elige **Samsung**. Al terminar debe decir **Current TV: Samsung**, como en la foto.
+
+   <img src="docs/img/fire-samsung-2.png" width="560" alt="Change TV con Samsung">
+
+3. Apunta al televisor y prueba volumen, silencio y apagado.
 
 **Otro aparato (Roku, Apple TV…):** busca en sus ajustes el control del televisor y elige **Samsung**. Si ofrece varios códigos, prueba uno por uno.
 
 ## Parte 3 · Volumen sin apuntar (opcional, solo Fire TV)
 
-1. En el **televisor** abre **Parche JK** → **Código para el Fire TV**. Anota el código y la dirección.
+El propio televisor lo instala en tu Fire TV. Los dos deben estar en la **misma WiFi**.
 
-   <img src="docs/img/4-codigo.png" width="640" alt="Código">
+### 1. Prepara el Fire TV
 
-2. En el **Fire TV** ve a Configuración → Mi Fire TV → Acerca de, y presiona 7 veces el nombre del equipo. Regresa, entra a **Opciones para desarrolladores** y enciende **Depuración ADB**.
-3. Instala ahí **Parche-JK-FireTV.apk**.
-4. Ábrela, escribe el código y la dirección, y dale a **Instalar**.
+1. Entra a **Settings** (Configuración) → **My Fire TV** (Mi Fire TV) → **About** (Acerca de).
+2. Sobre **Fire TV**, el primero de la lista, presiona **OK 7 veces**. Dirá que ya eres desarrollador.
 
-   <img src="docs/img/5-fire.png" width="640" alt="App del Fire TV (captura real)">
+   <img src="docs/img/fire-1.png" width="420" alt="About con Fire TV marcado">
 
-5. Tapa la punta del control con la mano y sube el volumen. Si sube, quedó.
+3. Regresa con **Atrás**, entra a **Developer Options** (Opciones para desarrolladores) y pon **ADB Debugging** en **ON**.
+
+   <img src="docs/img/fire-2.png" width="560" alt="ADB Debugging en ON">
+
+### 2. Instálalo desde el televisor
+
+1. En el **televisor** abre **Parche JK** → **Instalar en el Fire TV** → **Buscar mi Fire TV**.
+
+   <img src="docs/img/fire-6.png" width="560" alt="Instalar en el Fire TV">
+
+2. Elige tu Fire TV de la lista. Si salen varios, su dirección está en **About** → **Network** (Red).
+3. Con el control del televisor, **cambia a la entrada del Fire TV**. Tienes 3 minutos.
+4. Ahí sale esta ventana. Marca **Always allow** (Permitir siempre) y dale a **Allow** (Permitir).
+
+   <img src="docs/img/fire-7.png" width="560" alt="Ventana Allow USB debugging">
+
+5. Espera un minuto. Tapa la punta del control con la mano y sube el volumen. Si sube, quedó.
+6. En el Fire TV vuelve a poner **ADB Debugging** en **OFF**.
 
 ## Parte 4 · Cierra la puerta
 
@@ -86,6 +121,7 @@ Cuando todo funcione, abre **Parche JK** → **Apagar depuración**. El parche s
 |---|---|
 | «La depuración está apagada» | Repite el paso 1 |
 | «Este televisor no es Wisdom Share» | No es compatible. No se cambió nada |
+| «No encontré ningún Fire TV» | Revisa que los dos estén en la misma WiFi y que **ADB Debugging** diga ON |
 | «No da permisos de administrador» | Tu software no lo permite. No se cambió nada |
 | El control del Fire TV no hace nada | Revisa que diga **Samsung** (parte 2) y apunta de cerca |
 | Después de un corte de luz no enciende con el Fire TV | Enciéndelo una vez con el control original |

@@ -121,6 +121,7 @@ public abstract class Pantalla extends Activity {
     protected static String explicar(Exception e) {
         if (e instanceof java.net.ConnectException) return "La depuración está apagada.\n\nActívala siguiendo el paso 1 del tutorial y vuelve a intentar.";
         if (e instanceof java.net.SocketTimeoutException) return "Nadie aceptó la ventana «¿Permitir depuración?».\n\nVuelve a intentar y dale a «Permitir».";
-        return String.valueOf(e.getMessage());
+        if (e instanceof java.io.EOFException) return "Se cortó la conexión. Vuelve a intentar.";
+        return e.getMessage() == null ? "Error inesperado: " + e.getClass().getSimpleName() : e.getMessage();
     }
 }

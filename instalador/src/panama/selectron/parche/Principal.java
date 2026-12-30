@@ -13,7 +13,7 @@ public final class Principal extends Pantalla {
                 + "y arregla el volumen y el encendido por HDMI.\n\n"
                 + "Antes de tocar nada guarda lo original. Ten a mano el control que vino con el televisor.");
         boton("Instalar todo", this::instalar);
-        boton("Código para el Fire TV", this::codigo);
+        boton("Instalar en el Fire TV", this::fire);
         boton("Dejar como de fábrica", this::confirmarRestaurar);
         boton("Apagar depuración", this::apagarDepuracion);
     }
@@ -31,7 +31,7 @@ public final class Principal extends Pantalla {
                 String r = p.revisar(adb);
                 if (r.contains("estado=incompatible")) throw new Exception("Este televisor no es Wisdom Share. No se cambió nada.");
                 if (r.contains("estado=version-de-pruebas")) throw new Exception("Este televisor ya tiene la versión de pruebas de JK. No se cambió nada.");
-                p.prepararControl(adb, codigoGuardado());
+                p.prepararControl(adb);
                 runOnUiThread(() -> probarControl(r.contains("parche=basico")));
             }
         });
@@ -68,21 +68,41 @@ public final class Principal extends Pantalla {
         boton("Reiniciar ahora", () -> enSegundoPlano(() -> { try (Adb adb = pasos().conectarRoot()) { adb.servicio("reboot:"); } }));
     }
 
-    private String codigoGuardado() {
-        android.content.SharedPreferences s = getSharedPreferences("codigo", MODE_PRIVATE);
-        String c = s.getString("c", null);
-        if (c == null) s.edit().putString("c", c = Pasos.codigoNuevo()).commit();
-        return c;
+    private void fire() {
+        mostrar("Instalar en el Fire TV", "Es opcional: sirve para subir el volumen sin apuntar.\n\n"
+                + "1. El televisor y el Fire TV deben estar en la misma WiFi.\n"
+                + "2. En el Fire TV enciende «ADB Debugging» (Depuración ADB).");
+        boton("Buscar mi Fire TV", () -> {
+            mostrar("Buscando", "Mirando en tu WiFi…");
+            enSegundoPlano(() -> {
+                java.util.List<String> red = PasosFire.vecinos();
+                if (red.isEmpty()) throw new Exception("El televisor no está conectado a la WiFi.");
+                java.util.List<String> hallados = PasosFire.buscar(red);
+                if (hallados.isEmpty()) throw new Exception("No encontré ningún Fire TV.\n\nRevisa que esté encendido, en la misma WiFi y con «ADB Debugging» en ON.");
+                mostrar("Encontré esto", "Elige tu Fire TV. Su dirección sale en Configuración → Mi Fire TV → Acerca de → Red.");
+                for (String d : hallados.subList(0, Math.min(4, hallados.size()))) boton(d, () -> instalarFire(d));
+                boton("Volver", this::inicio);
+            });
+        });
+        boton("Volver", this::inicio);
     }
 
-    private void codigo() {
-        String c = codigoGuardado();
-        mostrar("Código para el Fire TV", "Buscando la dirección Bluetooth…");
+    private void instalarFire(String direccion) {
+        mostrar("Instalando en el Fire TV", "Conectando…");
         enSegundoPlano(() -> {
+            Pasos p = pasos();
+            byte[] pareja;
             String bt;
-            try (Adb adb = pasos().conectar()) { bt = adb.shell("settings get secure bluetooth_address").salida; }
-            mostrar(c.substring(0, 4) + " - " + c.substring(4, 8) + " - " + c.substring(8),
-                    "Escribe este código en la app «Parche JK Fire TV».\n\nDirección Bluetooth de este televisor: " + bt);
+            try (Adb tv = p.conectarRoot()) {
+                pareja = p.pareja(tv);
+                bt = tv.shell("settings get secure bluetooth_address").salida;
+            }
+            PasosFire.instalar(direccion, llave(), pareja, bt, n -> getAssets().open(n), this::linea, () -> {
+                linea("Ahora cambia el televisor a la entrada del Fire TV con tu control.\n\n"
+                        + "Ahí sale «Allow USB debugging?» (¿Permitir depuración?): marca «Always allow» y dale a «Allow». Tienes 3 minutos.\n\n"
+                        + "La instalación sigue sola. En un minuto prueba el volumen.");
+            });
+            mostrar("Listo", "Tapa la punta del control del Fire TV y sube el volumen: debe funcionar igual.");
             boton("Volver", this::inicio);
         });
     }

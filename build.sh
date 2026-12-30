@@ -21,9 +21,6 @@ C=apps/comun/src
 as() { [ -d $1/assets ] && echo $1/assets || true; }
 apk puente-tv apps/tv "$J31" 31 "apps/tv/src $C" "$(as apps/tv)"; apk puente-fire apps/fire "$J30" 30 "apps/fire/src $C" "$(as apps/fire)"
 apk puente-ps5 apps/ps5 "$J30" 30 apps/ps5/src "$(as apps/ps5)"; apk puente-tvmenu apps/tvmenu "$J30" 30 apps/tvmenu/src "$(as apps/tvmenu)"; apk sin-barra apps/sin-barra "$J31" 35 ""
-A=build/assets-tv; mkdir -p $A; cp sistema/* arranque/{logo.jpg,bootanimation.zip} ir/samsung.xml build/puente-tv.apk build/sin-barra.apk $A/
-B=build/assets-fire; mkdir -p $B; cp build/puente-{fire,ps5,tvmenu}.apk $B/
+A=build/assets-tv; mkdir -p $A; cp sistema/* arranque/{logo.jpg,bootanimation.zip} ir/samsung.xml build/puente-{tv,fire,ps5,tvmenu}.apk build/sin-barra.apk $A/
 apk Parche-JK-Selectron instalador "$J31" 31 instalador/src $A
-mkdir -p build/f; cp -r instalador-fire/. build/f/; cp -r instalador/res build/f/
-apk Parche-JK-FireTV build/f "$J30" 30 "instalador-fire/src instalador/src/panama/selectron/parche/Adb.java instalador/src/panama/selectron/parche/Pasos.java instalador/src/panama/selectron/parche/TablaIr.java instalador/src/panama/selectron/parche/Pantalla.java" $B
-rm -rf build/tmp-* build/f build/assets-*
+rm -rf build/tmp-* build/assets-*

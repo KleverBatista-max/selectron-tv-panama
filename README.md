@@ -6,7 +6,7 @@
 
 Un solo control para todo.
 
-### [⬇️ Descargar](../../releases) · [📖 Tutorial paso a paso](TUTORIAL.md)
+### [⬇️ Descargar](https://kleverbatista-max.github.io/tv) · [📖 Tutorial paso a paso](TUTORIAL.md)
 
 </div>
 
@@ -36,10 +36,9 @@ El truco: el televisor aprende los códigos infrarrojos de un **Samsung**. Cualq
 | Wisdom Share con un sistema distinto | Solo lo básico: la app lo detecta sola |
 | Cualquier otro | No funciona. La app lo detecta y no toca nada |
 
-## Las dos apps
+## Una sola app
 
-- **Parche-JK-Selectron.apk** va en el televisor. Es la importante y funciona sola.
-- **Parche-JK-FireTV.apk** va en el Fire TV y es opcional. Manda el volumen por Bluetooth, sin tener que apuntar.
+**Parche-JK-Selectron.apk** va en el televisor y lo hace todo. Si tienes Fire TV, desde ahí mismo instala por WiFi la parte del Fire TV, que es opcional: manda el volumen por Bluetooth, sin tener que apuntar.
 
 ## Si algo sale mal
 

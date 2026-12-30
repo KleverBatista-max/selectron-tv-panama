@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
-import java.security.MessageDigest;
 
 /** Los pasos del parche, sin nada de pantalla. */
 public final class Pasos {
@@ -68,10 +67,10 @@ public final class Pasos {
     }
 
     /** Copia todo y pone la tabla IR de PRUEBA. Si nadie confirma en 90 s, el televisor vuelve solo a la anterior. */
-    public void prepararControl(Adb adb, String codigo) throws IOException {
+    public void prepararControl(Adb adb) throws IOException {
         diario.linea("Copiando archivos…");
         for (String n : CARGA) subir(adb, n);
-        adb.subir(new ByteArrayInputStream(clave(codigo)), DIR + "pareja.bin", 0600);
+        adb.subir(new ByteArrayInputStream(claveNueva()), DIR + "pareja.bin", 0600);
         // Siempre se parte de la tabla de fábrica respaldada, nunca de una ya modificada.
         String original = new String(adb.leer(adb.shell("test -f /data/jk/original/listo").codigo == 0
                 ? "/data/jk/original/key.xml" : "/cdata/project_id/1/ir/key.xml"), StandardCharsets.UTF_8);
@@ -101,26 +100,18 @@ public final class Pasos {
         return new String(b.toByteArray(), StandardCharsets.UTF_8);
     }
 
-    static final String LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // sin 0/O ni 1/I/L
-
-    public static String codigoNuevo() {
-        java.security.SecureRandom r = new java.security.SecureRandom();
-        StringBuilder s = new StringBuilder();
-        for (int i = 0; i < 12; i++) s.append(LETRAS.charAt(r.nextInt(LETRAS.length())));
-        return s.toString();
+    /** Clave propia de este televisor. Al reinstalar, el parche conserva la primera. */
+    static byte[] claveNueva() {
+        byte[] k = new byte[32];
+        new java.security.SecureRandom().nextBytes(k);
+        return k;
     }
 
-    public static String limpiar(String codigo) { return codigo.toUpperCase(java.util.Locale.ROOT).replaceAll("[^A-Z0-9]", ""); }
-
-    /** La misma cuenta en el TV y en el Fire: del código corto sale la clave de 32 bytes que los empareja. */
-    public static byte[] clave(String codigo) throws IOException {
-        String c = limpiar(codigo);
-        if (c.length() != 12) throw new IOException("El código tiene 12 letras y números");
-        try {
-            MessageDigest d = MessageDigest.getInstance("SHA-256");
-            byte[] k = d.digest(("selectron-jk:" + c).getBytes(StandardCharsets.UTF_8));
-            for (int i = 0; i < 100000; i++) k = d.digest(k);
-            return k;
-        } catch (java.security.NoSuchAlgorithmException e) { throw new IOException(e); }
+    /** La clave y la dirección Bluetooth que necesita el Fire TV; salen del parche ya instalado. */
+    public byte[] pareja(Adb adb) throws IOException {
+        if (adb.shell("test -f /data/jk/pareja.bin && [ \"$(cat /data/jk/fase)\" = listo ]").codigo != 0) {
+            throw new IOException("Primero termina «Instalar todo» en el televisor y reinícialo.");
+        }
+        return adb.leer("/data/jk/pareja.bin");
     }
 }
