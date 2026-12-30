@@ -11,12 +11,19 @@ No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 
 ### 1. Activa la depuración
 
-1. Con el control original presiona **Menú** y luego **1 1 4 7**.
-2. Se abre un menú de servicio. Busca la opción de depuración (**ADB**) y enciéndela.
-3. Sal con **Atrás**.
-
 > [!CAUTION]
-> En ese menú **no toques nada más**. Ahí hay ajustes de fábrica de la pantalla que pueden dejarla mal.
+> Este es el menú de fábrica. Al abrirse, el cursor queda sobre **SHIPPING INIT**. **No le des OK ahí**: puede borrar tu configuración. Tampoco toques nada que no diga este paso.
+
+1. Con el control original presiona **Menú** y luego **1 1 4 7**. Se abre «Factory Menu».
+2. Presiona **abajo 6 veces**, hasta **DEBUG**. Fíjate que quede marcado como en la foto y dale **OK**.
+
+   <img src="docs/img/menu-1.png" width="420" alt="Factory Menu con DEBUG marcado">
+
+3. Presiona **abajo 2 veces**, hasta **ADB ENABLE**. Si dice OFF, presiona **derecha** para que diga **ON**.
+
+   <img src="docs/img/menu-2.png" width="420" alt="ADB ENABLE en ON">
+
+4. Sal con **Atrás** hasta que se cierre el menú.
 
 ### 2. Instala la app
 
