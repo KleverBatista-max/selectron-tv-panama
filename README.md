@@ -38,7 +38,7 @@ El truco: el televisor aprende los códigos infrarrojos de un **Samsung**. Cualq
 
 ## Una sola app
 
-**Parche-JK-Selectron.apk** va en el televisor y lo hace todo. Si tienes Fire TV, desde ahí mismo instala por WiFi la parte del Fire TV, que es opcional: manda el volumen por Bluetooth, sin tener que apuntar.
+**Parche-JK-Selectron.apk** va en el televisor y lo hace todo. Si tienes Fire TV, desde ahí mismo instala por WiFi la parte del Fire TV, que es opcional: manda el volumen por Bluetooth, sin tener que apuntar. La WiFi solo se usa para instalar; después funciona sin ella.
 
 ## Si algo sale mal
 

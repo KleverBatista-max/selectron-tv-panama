@@ -83,7 +83,11 @@ Cuando termine, sube el volumen: si ves la barra fina a la derecha, quedó listo
 
 ## Parte 3 · Volumen sin apuntar (opcional, solo Fire TV)
 
-El propio televisor lo instala en tu Fire TV. Los dos deben estar en la **misma WiFi**.
+El propio televisor lo instala en tu Fire TV.
+
+> [!NOTE]
+> **La WiFi solo se usa para instalar.** Después el volumen va por **Bluetooth**, aunque no haya internet ni WiFi.
+> Durante la instalación los dos deben estar en la misma red. Si la WiFi no llega bien al televisor, conecta los dos al **hotspot de tu teléfono** unos minutos.
 
 ### 1. Prepara el Fire TV
 
