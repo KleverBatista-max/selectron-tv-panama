@@ -2,7 +2,7 @@
 
 No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 
-**Necesitas:** el televisor conectado a la WiFi y **el control que vino con él**. Calcula media hora.
+**Necesitas:** el televisor, **el control que vino con él** y WiFi **o** una memoria USB. Calcula media hora.
 
 > [!CAUTION]
 > No desenchufes el televisor mientras diga «Instalando» o esté reiniciando.
@@ -41,7 +41,13 @@ No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 4. Cuando termine, dale a **Install** (Instalar) y luego a **Open** (Abrir).
 5. Si dice que no se permiten apps desconocidas, entra a **Ajustes** desde ese mismo aviso, activa **Downloader** y repite el paso 3.
 
-**¿No encuentras Downloader?** En una computadora abre esa misma dirección, copia el archivo a una memoria USB y ábrelo desde el televisor.
+**¿Sin WiFi o sin Downloader? Usa una memoria USB:**
+
+1. En una computadora abre `kleverbatista-max.github.io/tv` y descarga el archivo.
+2. Cópialo a la memoria USB y conéctala al televisor.
+3. Ábrelo desde **Multimedia** o el explorador de archivos del televisor y dale a **Instalar**.
+
+El parche del televisor no necesita internet: la app ya trae todo adentro.
 
 ### 3. Dale a «Instalar todo»
 
