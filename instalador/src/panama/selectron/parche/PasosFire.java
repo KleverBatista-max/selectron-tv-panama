@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-/** El televisor instala en el Fire TV por WiFi. Fire OS no deja que una app del propio Fire use su ADB, pero sí desde fuera. */
+/** Instalaciones de un aparato a otro por WiFi. El televisor instala en el Fire TV. Fire OS no deja que una app del propio Fire use su ADB, pero sí desde fuera. */
 public final class PasosFire {
     private static final String P = "com.john.volpuente.fire", T = "/data/local/tmp/";
     private static final String[] APPS = {"puente-fire.apk", "puente-ps5.apk", "puente-tvmenu.apk"};
@@ -79,6 +79,18 @@ public final class PasosFire {
                 if (adb.shell("dumpsys activity service " + P + "/.PuenteService").salida.contains("Acuses VP2=true")) return;
             }
             throw new IOException("Quedó instalado, pero todavía no enlaza por Bluetooth. Reinicia el Fire TV y prueba el volumen.");
+        }
+    }
+
+    /** Al revés: esta misma app, abierta en el Fire TV, se copia al televisor y se abre allá. */
+    public static void enviarAlTv(String tv, int puerto, KeyPair llave, InputStream miApk, Pasos.Diario diario, Adb.Aviso aviso) throws IOException {
+        try (Adb adb = new Adb(tv, puerto, llave, 180000, aviso)) {
+            if (!adb.shell("pm path com.cvte.tv.setting").salida.startsWith("package:")) throw new IOException("Ese aparato no es un televisor Wisdom Share. No se cambió nada.");
+            diario.linea("Copiando la app al televisor…");
+            adb.subir(miApk, T + "parche-jk.apk", 0644);
+            String r = adb.shell("pm install -r " + T + "parche-jk.apk; rm -f " + T + "parche-jk.apk").salida;
+            if (!r.contains("Success")) throw new IOException("El televisor no aceptó la app: " + r);
+            Pasos.correr(adb, "am start -n panama.selectron.parche/.Principal");
         }
     }
 }

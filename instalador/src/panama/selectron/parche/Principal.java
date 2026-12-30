@@ -9,6 +9,7 @@ public final class Principal extends Pantalla {
     @Override protected void onCreate(Bundle b) { super.onCreate(b); inicio(); }
 
     private void inicio() {
+        if ("Amazon".equalsIgnoreCase(android.os.Build.MANUFACTURER)) { inicioEnFire(); return; }
         mostrar("Parche JK para Selectron", "Le enseña a tu televisor los controles Samsung (Fire TV, Roku, Apple TV…) "
                 + "y arregla el volumen y el encendido por HDMI.\n\n"
                 + "Antes de tocar nada guarda lo original. Ten a mano el control que vino con el televisor.");
@@ -16,6 +17,35 @@ public final class Principal extends Pantalla {
         boton("Instalar en el Fire TV", this::fire);
         boton("Dejar como de fábrica", this::confirmarRestaurar);
         boton("Apagar depuración", this::apagarDepuracion);
+    }
+
+    /** Abierta en el Fire TV, la app solo sirve para mandarse al televisor. */
+    private void inicioEnFire() {
+        mostrar("Enviar la app al televisor", "Esta app se instala en el televisor, y tu Fire TV puede mandársela.\n\n"
+                + "1. El Fire TV y el televisor deben estar en la misma WiFi.\n"
+                + "2. En el televisor enciende «ADB ENABLE» (paso 1 del tutorial).");
+        boton("Buscar mi televisor", () -> {
+            mostrar("Buscando", "Mirando en tu WiFi…");
+            enSegundoPlano(() -> {
+                java.util.List<String> hallados = PasosFire.buscar(PasosFire.vecinos());
+                if (hallados.isEmpty()) throw new Exception("No encontré el televisor.\n\nRevisa que esté en la misma WiFi y con «ADB ENABLE» en ON.");
+                mostrar("Encontré esto", "Elige tu televisor. Si no es el correcto, no se cambia nada.");
+                for (String d : hallados.subList(0, Math.min(4, hallados.size()))) boton(d, () -> enviar(d));
+                boton("Volver", this::inicio);
+            });
+        });
+    }
+
+    private void enviar(String direccion) {
+        mostrar("Enviando", "Conectando con el televisor…");
+        enSegundoPlano(() -> {
+            try (java.io.InputStream yo = new java.io.FileInputStream(getPackageCodePath())) {
+                PasosFire.enviarAlTv(direccion, 5555, llave(), yo, this::linea, () -> linea(
+                        "Si en el televisor sale «¿Permitir depuración?», dale a «Permitir» con el control del televisor. Tienes 3 minutos."));
+            }
+            mostrar("Listo", "La app ya se abrió en el televisor. Toma el control del televisor y dale a «Instalar todo».");
+            boton("Volver", this::inicio);
+        });
     }
 
     @Override protected void fallo(Exception e) {
