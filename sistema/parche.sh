@@ -17,7 +17,7 @@ cerrar() { sync; mount -o remount,ro "$1" 2>/dev/null || echo "$1 vuelve a solo 
 # poner ORIGEN DESTINO: copia al lado, compara y cambia de golpe. Un corte de luz no deja archivos a medias.
 poner() {
     cp "$1" "$2.nuevo" && cmp -s "$1" "$2.nuevo" || { rm -f "$2.nuevo"; echo "ERROR: falló la copia a $2" >&2; return 1; }
-    chmod 644 "$2.nuevo"; mv "$2.nuevo" "$2" && restorecon "$2"
+    chmod 644 "$2.nuevo"; mv "$2.nuevo" "$2" && restorecon "$2" 2>/dev/null
 }
 
 completo() {
@@ -95,7 +95,7 @@ instalar() {
     poner $T/puenteteclado.rc /system/etc/init/puenteteclado.rc &&
     poner $T/jkguardia.rc /system/etc/init/jkguardia.rc
     r=$?
-    [ $r = 0 ] && restorecon /system/priv-app/PuenteTv
+    [ $r = 0 ] && restorecon /system/priv-app/PuenteTv 2>/dev/null
     cerrar /
     [ $r = 0 ] || { deshacer; morir "no se pudo escribir en /system; se devolvió lo original"; }
     rm -rf /data/system/package_cache/*

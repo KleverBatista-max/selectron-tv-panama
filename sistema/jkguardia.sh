@@ -8,7 +8,7 @@ nota() { log -t JK-Guardia "$1"; echo "$(date '+%F %T') $1" >> $D/guardia.log; }
 poner_ir() {  # copia atómica; solo escribe si la tabla cambia
     cmp -s "$1" $IR && return 0
     mount -o remount,rw /cdata || return 1
-    cp "$1" $IR.nuevo && chmod 644 $IR.nuevo && cmp -s "$1" $IR.nuevo && mv $IR.nuevo $IR && restorecon $IR
+    cp "$1" $IR.nuevo && chmod 644 $IR.nuevo && cmp -s "$1" $IR.nuevo && mv $IR.nuevo $IR && restorecon $IR 2>/dev/null
     r=$?
     sync; mount -o remount,ro /cdata
     [ $r = 0 ] && setprop ctl.restart vendor.ir_user

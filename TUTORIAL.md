@@ -33,7 +33,7 @@ No necesitas saber de computadoras. Lee cada paso completo **antes** de hacerlo.
 
 <img src="docs/img/1-inicio.png" width="640" alt="Pantalla de inicio">
 
-Saldrá una ventana que pregunta **«¿Permitir depuración?»**. Marca **Permitir siempre** y dale a **Permitir**.
+Puede salir una ventana que pregunta **«¿Permitir depuración?»**. Si sale, marca **Permitir siempre** y dale a **Permitir**.
 
 ### 4. Confirma que el control responde
 
