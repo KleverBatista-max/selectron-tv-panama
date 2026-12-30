@@ -152,7 +152,7 @@ Si sale una ventana que pregunta **«¿Permitir depuración?»**, marca **Permit
 
 <img src="docs/img/barra.png" width="620" alt="Barra de volumen nueva">
 
-> En otros modelos Wisdom Share se instalan solo los controles, y la barra sigue siendo la de siempre. También está bien.
+> En otros modelos Wisdom Share la barra puede seguir siendo la de siempre. También está bien: lo importante es que el control funcione.
 
 ---
 
